@@ -22,7 +22,7 @@ Everything below was checked against the repository and the GitHub API on 3 Dec 
 | --- | --- |
 | `dev` | `3ea7936`, **release v0.4.133** (27 Nov 16:32 UTC). The last code commit is `048cb8e` (27 Nov 16:00, apps.json: PTPlaces depends on PTNowNext). Nothing app-related has landed since. |
 | Last iOS CI | ios.yml run **599**, green, on dev (27 Nov 16:32 UTC). It is the last run that could upload to TestFlight. |
-| App Store | **0.4.125 (680)**, submitted for App Review on 26 Nov (`e996f1b`). Name "PrompTugal.news", subtitle "Portugal's AI news, by town" (Dinis, 26 Nov). Whether 680 is approved and live is **not recorded on dev**: check App Store Connect, or run `testflight-ops.yml` with `action: status`. |
+| App Store | On sale: **0.4.24 (205)**, the Lisbon Summit build, approved 25 Nov (per the [submission pack](../2026-11-25__c-ios/app-store-submission.md)). **0.4.125 (680)**, PrompTugal.news (subtitle "Portugal's AI news, by town"), was submitted on 26 Nov (`e996f1b`); App Review has since rejected a build under Guideline 2.5.19 (reading credit), as relayed on 3 Dec. See [credit-code-map.md](credit-code-map.md). |
 | Old zombie runs | ios.yml 502 and website.yml 193 (11 Nov) are now `completed`. Nothing is stuck. |
 | Unmerged | `work/c-synthetic`: 10 commits, briefs only (synthetic-user findings). `ci-status`: the bot's status branch, never merged. Everything else on `work/*` is already on dev. |
 
