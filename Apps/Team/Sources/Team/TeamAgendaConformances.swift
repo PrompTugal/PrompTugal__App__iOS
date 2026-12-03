@@ -33,14 +33,6 @@ extension TeamIdentityStore: AgendaIdentitySource {
     var isVerified: Bool { verified }
 }
 
-extension MeterStore: BridgeMeterSource {
-    var balanceText: String? { snapshot.map { "balance \($0.balance)p" } }
-    var bridgeCredits: [BridgeCredit] { pendingCredits.map { BridgeCredit(reference: $0.reference, pence: $0.pence) } }
-    func markCredited(reference: String) {
-        if let credit = pendingCredits.first(where: { $0.reference == reference }) { markCredited(credit) }
-    }
-}
-
 /// The reader's vault, for the schedule's "Save my day to the vault".
 @MainActor
 final class VaultSessionPicks: VaultPicksAccess {

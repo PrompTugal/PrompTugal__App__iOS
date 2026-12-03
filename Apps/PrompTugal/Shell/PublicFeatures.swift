@@ -5,7 +5,7 @@ import SwiftUI
 import UIKit
 
 /// The public app's stores and services, created once and shared. The public app has no team: the schedule,
-/// the planner and the reminders run with no team source and no identity, and the web bridge has no meter.
+/// the planner and the reminders run with no team source and no identity.
 /// `PublicShell` injects them with `.publicFeatures()`.
 @MainActor
 final class PublicFeatures {
@@ -42,7 +42,7 @@ final class PublicFeatures {
         reminders = ReminderScheduler(schedule: schedule, team: nil, identity: nil, urlScheme: AppLinks.scheme)
         bridgeLog = BridgeLog()
         bridge = AppBridge(log: bridgeLog, services: AgendaBridgeServices(
-            schedule: schedule, reminders: reminders, meter: nil, identity: nil, offersAppTopUp: false))
+            schedule: schedule, reminders: reminders, identity: nil))
         planner = PlannerStore(schedule: schedule, team: nil, identity: nil)
         vaultLink = ScheduleVaultLink(schedule: schedule, log: bridgeLog, vault: nil)
     }

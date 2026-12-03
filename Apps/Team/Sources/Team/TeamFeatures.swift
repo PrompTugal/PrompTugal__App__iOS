@@ -20,8 +20,6 @@ final class TeamFeatures {
     let team: TeamStore
     let identity: TeamIdentityStore
     let reminders: ReminderScheduler
-    let meter: MeterStore
-    let credits: CreditStore
     let bridgeLog: BridgeLog
     let bridge: AppBridge
     let planner: PlannerStore
@@ -36,12 +34,9 @@ final class TeamFeatures {
         team = TeamStore(directory: directory?.appendingPathComponent("team", isDirectory: true))
         identity = TeamIdentityStore()
         reminders = ReminderScheduler(schedule: schedule, team: team, identity: identity)
-        meter = MeterStore(directory: directory)
-        credits = CreditStore(meter: meter)
         bridgeLog = BridgeLog()
         bridge = AppBridge(log: bridgeLog, services: AgendaBridgeServices(
-            schedule: schedule, reminders: reminders, meter: meter, identity: identity,
-            offersAppTopUp: ReadingCredit.isAvailable))
+            schedule: schedule, reminders: reminders, identity: identity))
         planner = PlannerStore(schedule: schedule, team: team, identity: identity)
         vaultLink = ScheduleVaultLink(schedule: schedule, log: bridgeLog, vault: VaultSessionPicks())
     }
@@ -57,11 +52,10 @@ final class TeamFeatures {
         AgendaHub.publishNowNext = { agenda, saved in NowNextPublisher.publish(agenda: agenda, saved: saved) }
     }
 
-    /// Starts the StoreKit listener and the reminders, and refreshes the team data in the background.
+    /// Starts the reminders and the vault link, and refreshes the team data in the background.
     func start() {
         guard !started else { return }
         started = true
-        credits.start()
         reminders.start()
         vaultLink.start()
         observers.append(NotificationCenter.default.addObserver(forName: .scheduleDidChange, object: schedule,
@@ -159,18 +153,10 @@ private struct TeamFeaturesModifier: ViewModifier {
             .environment(\.agendaTeam, features.team)
             .environment(\.agendaIdentity, features.identity)
             .environment(features.reminders)
-            .environment(features.meter)
-            .environment(features.credits)
             .environment(features.bridgeLog)
             .environment(features.bridge)
             .environment(features.planner)
             .environment(features.vaultLink)
-            .sheet(isPresented: Binding(get: { bridge.topUpRequested && ReadingCredit.isAvailable },
-                                        set: { features.bridge.topUpRequested = $0 })) {
-                NavigationStack { ReadingCreditView(showsDone: true) }
-                    .environment(features.meter)
-                    .environment(features.credits)
-            }
             // notify.plan from a page: the permission prompt only follows a tap on this native alert (S7).
             .alert("Turn on reminders?", isPresented: $bridge.remindersRequested) {
                 Button("Turn On") {

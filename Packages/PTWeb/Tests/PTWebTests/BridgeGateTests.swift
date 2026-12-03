@@ -45,10 +45,12 @@ struct BridgeGateTests {
         #expect(gate(op: "") != .allowed)
     }
 
-    @Test func theScheduleAndMeterBelongToPromptugalNewsOnly() {
-        for op in ["schedule.get", "schedule.set", "schedule.pageChanged", "meter.topup", "meter.pageChanged"] {
+    @Test func theScheduleBelongsToPromptugalNewsOnly() {
+        for op in ["schedule.get", "schedule.set", "schedule.pageChanged"] {
             #expect(gate(host: "web-summit.sgit.ai", op: op) != .allowed, "\(op)")
         }
+        // the app offers no purchase op at all, to any site
+        #expect(gate(op: "meter.topup") == .refused(reason: "unknown op", message: "Unknown op meter.topup."))
         // control: the team site may still ask who I am and plan reminders
         #expect(gate(host: "web-summit.sgit.ai", op: "identity.get") == .allowed)
         #expect(gate(host: "web-summit.sgit.ai", op: "notify.plan") == .allowed)
@@ -80,14 +82,10 @@ struct CheckoutPolicyTests {
         }
     }
 
-    @Test func releaseTopUpScriptOffersNoAppPurchase() {
-        let release = BridgeScripts.hideWebTopUp(offerAppTopUp: false)
-        let debug = BridgeScripts.hideWebTopUp(offerAppTopUp: true)
-        #expect(release.contains("const offer = false"))
-        #expect(debug.contains("const offer = true"))
-        #expect(!release.contains("__OFFER__"))
-        // both hide the website's Stripe top-up
-        #expect(release.contains(#"a[href*="buy.stripe.com"]"#) && debug.contains(#"a[href*="buy.stripe.com"]"#))
+    @Test func topUpScriptOffersNoAppPurchase() {
+        let script = BridgeScripts.hideWebTopUp
+        #expect(script.contains(#"a[href*="buy.stripe.com"]"#))      // hides the website's own top-up
+        #expect(!script.contains("ptApp"))                            // and never calls into the app
     }
 }
 
@@ -96,6 +94,5 @@ struct BridgeScriptsTests {
     @Test func scriptsCarryTheWebsiteKeys() {
         #expect(BridgeScripts.writeSchedule.contains("'nr.schedule.v1'"))
         #expect(BridgeScripts.writeSchedule.contains("'nr:schedule'"))
-        #expect(BridgeScripts.creditMeter.contains("'web-summit.newsroom.meter.v1'"))
     }
 }

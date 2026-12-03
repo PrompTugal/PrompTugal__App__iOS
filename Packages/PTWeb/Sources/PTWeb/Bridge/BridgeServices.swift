@@ -2,7 +2,7 @@ import Foundation
 import SwiftUI
 import PTCore
 
-/// What the bridge needs from the app, in plain types. PTWeb cannot see the schedule, the reading meter, the team
+/// What the bridge needs from the app, in plain types. PTWeb cannot see the schedule, the team
 /// identity or the reminders, which live above it. The app (or PTAgenda's `AgendaBridgeServices`) supplies them.
 /// The schedule travels as the website's JSON, so no schedule type crosses the package line.
 
@@ -15,16 +15,6 @@ public struct BridgeMergeResult: Sendable {
         self.added = added
         self.removed = removed
         self.incomingIDs = incomingIDs
-    }
-}
-
-/// App Store credit waiting to be written into the website's meter.
-public struct BridgeCredit: Hashable, Sendable {
-    public let reference: String
-    public let pence: Int
-    public init(reference: String, pence: Int) {
-        self.reference = reference
-        self.pence = pence
     }
 }
 
@@ -41,26 +31,8 @@ public struct BridgeIdentity: Hashable, Sendable {
 
 public enum BridgeReminderAuthorization: String, Sendable { case unknown, allowed, denied }
 
-/// The reading meter, as the bridge sees it. `MeterStore` (Team app) conforms.
-@MainActor
-public protocol BridgeMeterSource: AnyObject {
-    func update(from summary: [String: Any]?)
-    /// "balance 120p" style text for the log, nil when there is no meter yet.
-    var balanceText: String? { get }
-    var bridgeCredits: [BridgeCredit] { get }
-    func markCredited(reference: String)
-}
-
-extension Notification.Name {
-    /// Posted (object: the meter) when App Store credit is waiting to be written into the website's meter.
-    public static let meterHasPendingCredit = Notification.Name("PrompTugal.meterHasPendingCredit")
-}
-
 @MainActor
 public protocol BridgeServices: AnyObject {
-    /// Whether the app offers its own top-up (guideline 3.1.1): Debug builds of the Team app only.
-    var offersAppTopUp: Bool { get }
-
     // Schedule, as the website's JSON.
     func scheduleJSON() -> Data
     func scheduleText() -> String
@@ -73,9 +45,6 @@ public protocol BridgeServices: AnyObject {
     func lastScheduleChangeWasNotFromWeb() -> Bool
     func markScheduleSynced()
 
-    // Meter.
-    var meter: (any BridgeMeterSource)? { get }
-
     // Team identity.
     var identity: BridgeIdentity? { get }
 
@@ -83,9 +52,8 @@ public protocol BridgeServices: AnyObject {
     func reminderAuthorization() async -> BridgeReminderAuthorization
     func rescheduleReminders() async -> Int
 
-    /// Registers the three change callbacks and returns the observers to keep alive.
+    /// Registers the two change callbacks and returns the observers to keep alive.
     func observeChanges(schedule: @escaping @MainActor () -> Void,
-                        pendingCredit: @escaping @MainActor () -> Void,
                         identity: @escaping @MainActor () -> Void) -> [NSObjectProtocol]
 }
 

@@ -3,22 +3,17 @@ import PTWeb
 import PTCore
 
 /// Gives the web bridge (PTWeb) the schedule and the reminders, as the website's JSON and plain types.
-/// The meter and the identity are optional: the public app has neither.
+/// The identity is optional: the public app has none.
 @MainActor
 public final class AgendaBridgeServices: BridgeServices {
     private let schedule: ScheduleStore
     private let reminders: ReminderScheduler
     private let identitySource: (any AgendaIdentitySource)?
-    public let meter: (any BridgeMeterSource)?
-    public let offersAppTopUp: Bool
 
-    public init(schedule: ScheduleStore, reminders: ReminderScheduler, meter: (any BridgeMeterSource)?,
-                identity: (any AgendaIdentitySource)?, offersAppTopUp: Bool) {
+    public init(schedule: ScheduleStore, reminders: ReminderScheduler, identity: (any AgendaIdentitySource)?) {
         self.schedule = schedule
         self.reminders = reminders
-        self.meter = meter
         self.identitySource = identity
-        self.offersAppTopUp = offersAppTopUp
     }
 
     // MARK: Schedule
@@ -69,18 +64,12 @@ public final class AgendaBridgeServices: BridgeServices {
     // MARK: Changes
 
     public func observeChanges(schedule onSchedule: @escaping @MainActor () -> Void,
-                               pendingCredit onCredit: @escaping @MainActor () -> Void,
                                identity onIdentity: @escaping @MainActor () -> Void) -> [NSObjectProtocol] {
         let center = NotificationCenter.default
         var tokens: [NSObjectProtocol] = []
         tokens.append(center.addObserver(forName: .scheduleDidChange, object: schedule, queue: .main) { _ in
             MainActor.assumeIsolated { onSchedule() }
         })
-        if let meter {
-            tokens.append(center.addObserver(forName: .meterHasPendingCredit, object: meter, queue: .main) { _ in
-                MainActor.assumeIsolated { onCredit() }
-            })
-        }
         if let identitySource {
             tokens.append(center.addObserver(forName: .teamIdentityDidChange, object: identitySource, queue: .main) { _ in
                 MainActor.assumeIsolated { onIdentity() }

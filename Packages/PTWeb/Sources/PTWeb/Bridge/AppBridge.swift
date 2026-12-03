@@ -9,7 +9,7 @@ import PTCore
 /// - `window.ptApp = { version, ops, call }` injected into the page at document start.
 /// - Two-way schedule sync with promptugal.news by reading and writing `localStorage['nr.schedule.v1']` in the page's
 ///   world and firing the page's own `nr:schedule` event. No website change is needed.
-/// - The reading meter read from the page, the Stripe top-up hidden, and App Store credit written back.
+/// - Checkout pages are never opened (`CheckoutPolicy`), and the website's own top-up page is hidden.
 ///
 /// To use it, a web view's configuration goes through `configure(_:for:)`, the view is passed to `attach(_:)`, and
 /// `pageDidFinish(_:)` is called from the navigation delegate's `didFinish`.
@@ -18,16 +18,14 @@ public final class AppBridge: NSObject, WKScriptMessageHandlerWithReply {
     public static let handlerName = "pt"
     public static let world = WKContentWorld.world(name: "PrompTugalBridge")
     /// Phase-1 ops (contracts §4). Both sides ignore unknown ops.
-    public nonisolated static let ops = ["schedule.get", "schedule.set", "identity.get", "notify.plan", "meter.topup"]
+    public nonisolated static let ops = ["schedule.get", "schedule.set", "identity.get", "notify.plan"]
     /// Ops the app's own bridge-world script sends; never listed to pages.
-    public nonisolated static let internalOps: Set<String> = ["schedule.pageChanged", "meter.pageChanged"]
+    public nonisolated static let internalOps: Set<String> = ["schedule.pageChanged"]
 
     public nonisolated static let scheduleHosts: Set<String> = ["promptugal.news"]
     public nonisolated static let teamHosts: Set<String> = ["web-summit.sgit.ai"]
     public nonisolated static var allowedHosts: Set<String> { scheduleHosts.union(teamHosts) }
 
-    /// Set when a page asks for a top-up; the UI presents the native purchase sheet and clears it.
-    public var topUpRequested = false
     /// Set when a page asks for reminders (notify.plan) and permission was never asked: the UI shows a native alert,
     /// and only a tap on it shows the system prompt (S7).
     public var remindersRequested = false
@@ -45,7 +43,6 @@ public final class AppBridge: NSObject, WKScriptMessageHandlerWithReply {
         super.init()
         observers.append(contentsOf: services.observeChanges(
             schedule: { [weak self] in self?.scheduleChangedNatively() },
-            pendingCredit: { [weak self] in self?.applyPendingCredits() },
             identity: { [weak self] in self?.identityChanged() }))
     }
 
@@ -67,7 +64,7 @@ public final class AppBridge: NSObject, WKScriptMessageHandlerWithReply {
         controller.addUserScript(WKUserScript(source: BridgeScripts.bridgeWorld, injectionTime: .atDocumentStart,
                                               forMainFrameOnly: true, in: Self.world))
         if Self.scheduleHosts.contains(host) {
-            controller.addUserScript(WKUserScript(source: BridgeScripts.hideWebTopUp(offerAppTopUp: services.offersAppTopUp),
+            controller.addUserScript(WKUserScript(source: BridgeScripts.hideWebTopUp,
                                                   injectionTime: .atDocumentStart,
                                                   forMainFrameOnly: true, in: .page))
         }
@@ -77,15 +74,13 @@ public final class AppBridge: NSObject, WKScriptMessageHandlerWithReply {
 
     public func attach(_ webView: WKWebView) { views.add(webView) }
 
-    /// Call from `webView(_:didFinish:)`: syncs the schedule, reads the meter, writes the team identity.
+    /// Call from `webView(_:didFinish:)`: syncs the schedule, writes the team identity.
     public func pageDidFinish(_ webView: WKWebView) {
         views.add(webView)
         guard let host = webView.url?.host?.lowercased() else { return }
         Task {
             if Self.scheduleHosts.contains(host) {
                 await syncSchedule(with: webView)
-                await readMeter(from: webView)
-                await creditPending(in: webView)
             }
             if Self.teamHosts.contains(host) { await writeIdentity(to: webView) }
         }
@@ -96,12 +91,7 @@ public final class AppBridge: NSObject, WKScriptMessageHandlerWithReply {
     public func handlesNavigation(to url: URL) -> Bool {
         guard CheckoutPolicy.isBlocked(url) else { return false }
         let host = url.host?.lowercased() ?? "?"
-        if services.offersAppTopUp {
-            log.record(host: host, .app, op: "checkout.blocked", detail: "web checkout replaced by the native top-up")
-            topUpRequested = true
-        } else {
-            log.record(host: host, .app, op: "checkout.blocked", detail: "web checkout blocked in the app")
-        }
+        log.record(host: host, .app, op: "checkout.blocked", detail: "web checkout blocked in the app")
         return true
     }
 
@@ -143,7 +133,7 @@ public final class AppBridge: NSObject, WKScriptMessageHandlerWithReply {
 
     /// Who may call which op, decided before anything runs. Pure, so the rules are unit-tested (Q10):
     /// the main frame only, https only, the default port (0 or 443), an allowed host, a known op, and the op's own
-    /// hosts (the schedule and the meter belong to promptugal.news only).
+    /// hosts (the schedule belongs to promptugal.news only).
     public nonisolated static func gate(scheme: String, host: String, port: Int, isMainFrame: Bool, op: String) -> Gate {
         let host = host.lowercased()
         let notAllowed = "This page may not use the app bridge."
@@ -160,9 +150,8 @@ public final class AppBridge: NSObject, WKScriptMessageHandlerWithReply {
         return .allowed
     }
 
-    /// Ops that read or change the schedule or the meter: promptugal.news only.
-    public nonisolated static let scheduleOnlyOps: Set<String> = ["schedule.get", "schedule.set", "schedule.pageChanged",
-                                                           "meter.topup", "meter.pageChanged"]
+    /// Ops that read or change the schedule: promptugal.news only.
+    public nonisolated static let scheduleOnlyOps: Set<String> = ["schedule.get", "schedule.set", "schedule.pageChanged"]
 
     public struct BridgeError: Error {
         public init(message: String, refused: Bool = false) {
@@ -211,15 +200,6 @@ public final class AppBridge: NSObject, WKScriptMessageHandlerWithReply {
             if status == .allowed { count = await services.rescheduleReminders() }
             return (["authorized": status == .allowed, "asked": status == .unknown, "scheduled": count] as [String: Any],
                     status == .unknown ? "native alert" : "\(count) reminders")
-        case "meter.topup":
-            guard scheduleSite else { throw BridgeError(message: "Not on this site.", refused: true) }
-            guard services.offersAppTopUp else { throw BridgeError(message: "Top-ups are not available in the app.") }
-            topUpRequested = true
-            return (["presented": true] as [String: Any], "native sheet")
-        case "meter.pageChanged":
-            guard scheduleSite else { throw BridgeError(message: "Not on this site.", refused: true) }
-            services.meter?.update(from: args["meter"] as? [String: Any])
-            return (nil, services.meter?.balanceText ?? "no meter")
         default:
             throw BridgeError(message: "Unknown op \(op).", refused: true)
         }
@@ -286,55 +266,6 @@ public final class AppBridge: NSObject, WKScriptMessageHandlerWithReply {
             services.markScheduleSynced()
             lastScheduleSync = .now
         }
-    }
-
-    // MARK: Meter
-
-    public func readMeter(from webView: WKWebView) async {
-        do {
-            let value = try await webView.callAsyncJavaScript(BridgeScripts.readMeter, arguments: [:], in: nil,
-                                                              contentWorld: .page) as? String ?? ""
-            services.meter?.update(from: (try? JSONSerialization.jsonObject(with: Data(value.utf8))) as? [String: Any])
-            log.record(host: hostOf(webView), .appToPage, op: "meter.read",
-                       detail: services.meter?.balanceText ?? "no meter yet")
-        } catch {
-            log.record(host: hostOf(webView), .appToPage, op: "meter.read", detail: error.localizedDescription,
-                       outcome: .failed)
-        }
-    }
-
-    private func applyPendingCredits() {
-        let targets = scheduleViews()
-        Task { for webView in targets { await creditPending(in: webView) } }
-    }
-
-    /// Writes App Store credit into the page's meter, once per transaction.
-    public func creditPending(in webView: WKWebView) async {
-        for credit in services.meter?.bridgeCredits ?? [] {
-            do {
-                let result = try await webView.callAsyncJavaScript(
-                    BridgeScripts.creditMeter, arguments: ["amount": credit.pence, "ref": credit.reference], in: nil,
-                    contentWorld: .page) as? String ?? "failed"
-                // "credited" or "already" is the page's answer; it counts only if the page's storage, read from the
-                // bridge's own content world (which page scripts cannot patch), now holds this transaction (S7).
-                var confirmed = false
-                if result != "failed" { confirmed = await meterHolds(credit.reference, in: webView) }
-                log.record(host: hostOf(webView), .appToPage, op: "meter.credit",
-                           detail: "\(credit.pence)p, \(credit.reference): \(result)\(confirmed ? ", confirmed" : ", not confirmed")",
-                           outcome: confirmed ? .ok : .failed)
-                if confirmed { services.meter?.markCredited(reference: credit.reference) }
-            } catch {
-                log.record(host: hostOf(webView), .appToPage, op: "meter.credit", detail: error.localizedDescription,
-                           outcome: .failed)
-            }
-        }
-        await readMeter(from: webView)
-    }
-
-    /// Whether the page's meter (localStorage) records this App Store transaction among its credited references.
-    public func meterHolds(_ reference: String, in webView: WKWebView) async -> Bool {
-        (try? await webView.callAsyncJavaScript(BridgeScripts.meterHasReference, arguments: ["ref": reference],
-                                                in: nil, contentWorld: Self.world) as? Bool) ?? false
     }
 
     // MARK: Team identity

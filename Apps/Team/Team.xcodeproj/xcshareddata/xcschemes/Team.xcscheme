@@ -13,13 +13,11 @@
             <BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="D10000000000000000000001" BuildableName="TeamTests.xctest" BlueprintName="TeamTests" ReferencedContainer="container:Team.xcodeproj"/>
          </TestableReference>
       </Testables>
-      <StoreKitConfigurationFileReference identifier="../../Sources/Store/PrompTugal.storekit"/>
    </TestAction>
    <LaunchAction buildConfiguration="Debug" selectedDebuggerIdentifier="Xcode.DebuggerFoundation.Debugger.LLDB" selectedLauncherIdentifier="Xcode.DebuggerFoundation.Launcher.LLDB" launchStyle="0" useCustomWorkingDirectory="NO" ignoresPersistentStateOnLaunch="NO" debugDocumentVersioning="YES" allowLocationSimulation="YES">
       <BuildableProductRunnable runnableDebuggingMode="0">
          <BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="A50000000000000000000001" BuildableName="Team.app" BlueprintName="Team" ReferencedContainer="container:Team.xcodeproj"/>
       </BuildableProductRunnable>
-      <StoreKitConfigurationFileReference identifier="../../Sources/Store/PrompTugal.storekit"/>
    </LaunchAction>
    <ProfileAction buildConfiguration="Release" useCustomWorkingDirectory="NO" debugDocumentVersioning="YES">
       <BuildableProductRunnable runnableDebuggingMode="0">

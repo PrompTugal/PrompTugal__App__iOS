@@ -6,7 +6,6 @@ public enum BridgeScripts {
     public static let scheduleKey = "nr.schedule.v1"
     /// The page's own event, fired after the app writes the schedule.
     public static let scheduleChangeEvent = "nr:schedule"
-    public static let meterKey = "web-summit.newsroom.meter.v1"
 
     /// Page world, document start: `window.ptApp = { version, ops, call(op, args) }`.
     /// `call` relays through DOM events to the bridge world, which alone can reach the `pt` handler.
@@ -53,7 +52,7 @@ public enum BridgeScripts {
     }
 
     /// Bridge world, document start: relays requests to the `pt` handler, and tells the app when the page changes the
-    /// schedule (`nr:schedule`) or the reading meter (`sg:meter.changed`). It shares the DOM and localStorage with the
+    /// schedule (`nr:schedule`). It shares the DOM and localStorage with the
     /// page, but not its JavaScript objects, so page scripts cannot reach the handler directly.
     static let bridgeWorld = """
     (() => {
@@ -78,28 +77,13 @@ public enum BridgeScripts {
       window.addEventListener('nr:schedule', () => {
         h.postMessage({ op: 'schedule.pageChanged', args: { doc: read('\(scheduleKey)') } }).catch(() => {})
       })
-      const meter = () => {
-        let s = null
-        try { s = JSON.parse(read('\(meterKey)')) } catch (x) { s = null }
-        if (!s || typeof s.balance !== 'number') return null
-        const t = Array.isArray(s.topups) ? s.topups : []
-        return { balance: s.balance, spent: s.spent || 0, reads: s.reads || 0, declined: s.declined || 0,
-                 topups: t.length, lastTopup: t[0] ? { ref: String(t[0].ref || ''), at: String(t[0].at || ''), credit: t[0].credit || 0 } : null }
-      }
-      document.addEventListener('sg:meter.changed', () => {
-        h.postMessage({ op: 'meter.pageChanged', args: { meter: meter() } }).catch(() => {})
-      })
     })();
     """
 
-    /// Page world, document start, promptugal.news only: hides the website's Stripe top-up inside the app (App Store
-    /// rule 3.1.1, brief 06). With `offerAppTopUp` (Debug builds, see `ReadingCredit`), adds a "Top up in the app"
-    /// button that opens the native purchase; without it, the top-up page says top-ups are not available in the app.
-    public static func hideWebTopUp(offerAppTopUp: Bool) -> String {
-        hideWebTopUpSource.replacingOccurrences(of: "__OFFER__", with: offerAppTopUp ? "true" : "false")
-    }
-
-    static let hideWebTopUpSource = """
+    /// Page world, document start, promptugal.news only: hides the website's own payment controls inside the app (App
+    /// Store rule 3.1.1) and says on its top-up page that top-ups are not available in the app. The app itself sells
+    /// nothing and keeps no balance.
+    public static let hideWebTopUp = """
     (() => {
       'use strict'
       const css = `
@@ -112,28 +96,15 @@ public enum BridgeScripts {
         const s = document.createElement('style'); s.id = 'pt-app-style'; s.textContent = css
         document.head.append(s); return true
       }
-      const offer = __OFFER__
-      const button = () => {
-        const box = document.querySelector('#nr-account .balance-card .actions')
-        if (!offer || !box || box.querySelector('.pt-app-topup') || !window.ptApp) return
-        const b = document.createElement('button')
-        b.type = 'button'; b.className = 'btn primary pt-app-topup'; b.textContent = 'Top up in the app'
-        b.addEventListener('click', () => window.ptApp.call('meter.topup', {}).catch(() => {}))
-        box.prepend(b)
-      }
       const note = () => {
         const t = document.getElementById('nr-topup')
         if (!t || t.querySelector('.pt-app-note')) return
         const p = document.createElement('p'); p.className = 'notice pt-app-note'
-        p.textContent = offer ? 'In the PrompTugal app, reading credit is topped up in the app.'
-                              : 'Top-ups are not available in the PrompTugal app. Every page still opens at any balance.'
-        if (!offer) { t.replaceChildren(p); return }
-        const b = document.createElement('button'); b.type = 'button'; b.className = 'btn primary'; b.textContent = 'Top up in the app'
-        b.addEventListener('click', () => window.ptApp && window.ptApp.call('meter.topup', {}).catch(() => {}))
-        t.replaceChildren(p, b)
+        p.textContent = 'Top-ups are not available in the PrompTugal app.'
+        t.replaceChildren(p)
       }
       if (!style()) document.addEventListener('DOMContentLoaded', style)
-      const tick = () => { style(); button(); note() }
+      const tick = () => { style(); note() }
       document.addEventListener('DOMContentLoaded', () => {
         tick()
         new MutationObserver(tick).observe(document.body, { childList: true, subtree: true })
@@ -164,53 +135,6 @@ public enum BridgeScripts {
     for (const id of had) if (id && !now.has(id)) changed.push([id, false])
     for (const [id, picked] of changed) window.dispatchEvent(new CustomEvent('\(scheduleChangeEvent)', { detail: { id, picked, source: 'app' } }))
     return changed.length
-    """
-
-    /// Page world: the meter summary as a JSON string, or '' when this browser has no meter yet.
-    static let readMeter = """
-    let s = null
-    try { s = JSON.parse(localStorage.getItem('\(meterKey)')) } catch (e) { s = null }
-    if (!s || typeof s.balance !== 'number') return ''
-    const t = Array.isArray(s.topups) ? s.topups : []
-    return JSON.stringify({ balance: s.balance, spent: s.spent || 0, reads: s.reads || 0, declined: s.declined || 0, topups: t.length,
-             lastTopup: t[0] ? { ref: String(t[0].ref || ''), at: String(t[0].at || ''), credit: t[0].credit || 0 } : null })
-    """
-
-    /// Page world, with arguments `amount` (pence) and `ref` (the App Store transaction id): credits the meter once per
-    /// reference, through the website's own meter (`window.__meter`, sg-meter-core `credit(amount, 'link', ref)`, which
-    /// refuses a reference it has seen). Without the meter on the page, it applies the same rule to localStorage.
-    /// Returns 'credited', 'already' or 'failed'.
-    static let creditMeter = """
-    const api = window.__meter
-    if (api && api.ready) {
-      try {
-        const m = await api.ready
-        if (m && typeof m.credit === 'function') return m.credit(amount, 'link', ref) ? 'credited' : 'already'
-      } catch (e) { /* fall through to storage */ }
-    }
-    const KEY = '\(meterKey)'
-    let s = null
-    try { s = JSON.parse(localStorage.getItem(KEY)) } catch (e) { s = null }
-    const now = new Date().toISOString()
-    if (!s || typeof s.balance !== 'number') {
-      s = { v: 3, created: now, balance: 500, spent: 0, reads: 0, declined: 0, paused: false, log: [], topups: [], cart: [], sessions: [] }
-    }
-    if (!Array.isArray(s.sessions)) s.sessions = []
-    if (!Array.isArray(s.topups)) s.topups = []
-    if (s.sessions.includes(ref)) return 'already'
-    s.sessions.push(ref)
-    s.balance = Math.round((s.balance + amount) * 10) / 10
-    s.topups.unshift({ ref: String(ref).slice(0, 40), at: now, credit: amount, source: 'link' })
-    try { localStorage.setItem(KEY, JSON.stringify(s)) } catch (e) { return 'failed' }
-    return 'credited'
-    """
-
-    /// Bridge world (not the page's), with argument `ref`: whether the page's meter in localStorage records this
-    /// credit reference. Run in the app's own content world so page scripts cannot patch Storage or JSON to lie.
-    static let meterHasReference = """
-    let s = null
-    try { s = JSON.parse(localStorage.getItem('\(meterKey)')) } catch (e) { return false }
-    return !!(s && Array.isArray(s.sessions) && s.sessions.includes(ref))
     """
 
     /// Page world, web-summit.sgit.ai: sets the site's own "Who are you?" choice (`ws.me`) from the app's identity.

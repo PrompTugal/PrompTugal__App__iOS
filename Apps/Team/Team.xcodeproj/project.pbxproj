@@ -63,7 +63,6 @@
 				Schedule/.gitkeep,
 				Shell/.gitkeep,
 				Store/.gitkeep,
-				Store/PrompTugal.storekit,
 				Team/.gitkeep,
 				Vault/.gitkeep,
 			);

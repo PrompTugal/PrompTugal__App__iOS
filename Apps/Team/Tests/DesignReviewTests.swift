@@ -114,11 +114,11 @@ struct SplitViewLayoutTests {
 }
 
 @MainActor
-@Suite("Team notes: reading credit, checkout, reminder links")
+@Suite("Team notes: checkout, reminder links")
 struct TeamNotesTests {
-    @Test("Reading credit is in the shell only when it is available (R5)")
-    func readingCredit() {
-        #expect((Destinations.destination("team.store") != nil) == ReadingCredit.isAvailable)
+    @Test("The shell has no reading credit")
+    func noReadingCredit() {
+        #expect(Destinations.destination("team.store") == nil)
     }
 
     @Test("WebPage refuses checkout pages, including new Stripe subdomains (3.1.1)")

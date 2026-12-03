@@ -117,12 +117,7 @@ enum Destinations {
         },
         AppDestination(id: "team.home", title: "Team home", symbol: "person.crop.circle", section: .team,
                        kind: .native, summary: "Who I am, and where everyone is") { AnyView(TeamHomeView()) },
-    ] + (ReadingCredit.isAvailable ? [store] : [])
-
-    /// Reading credit: debug builds only until Dinis decides what credit does (R5).
-    private static let store = AppDestination(id: "team.store", title: "Reading credit", symbol: "creditcard",
-                                              section: .team, kind: .native,
-                                              summary: "The meter and native top-ups") { AnyView(ReadingCreditView()) }
+    ]
 
     // MARK: Agents
 
