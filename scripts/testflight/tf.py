@@ -7,6 +7,9 @@
     tf.py set-test-info     --build 151 [--whats-new FILE] [--review-file FILE] [--yes]
     tf.py submit-beta-review --build 151 [--yes]
     tf.py expire            --build 4 [--yes]
+    tf.py set-app-info      [--file scripts/testflight/app-info.json] [--yes]
+                            app name and subtitle (on the editable appInfo) and the TestFlight
+                            beta app description, from the file
 
 Every action that changes App Store Connect only prints its plan unless --yes is given.
 Environment: ASC_KEY_ID, ASC_ISSUER_ID and ASC_KEY_P8_BASE64 (or ASC_KEY_PATH); BUNDLE_ID
@@ -70,6 +73,60 @@ def plan_whats_new(build_id, existing_loc_id, locale, text):
     return ("POST", "/v1/betaBuildLocalizations",
             {"data": {"type": "betaBuildLocalizations", "attributes": {"locale": locale, "whatsNew": text},
                       "relationships": {"build": {"data": ref("builds", build_id)}}}})
+
+
+# App Store limits: name and subtitle 30 characters, beta app description 4000.
+APP_INFO_LIMITS = {"name": 30, "subtitle": 30, "betaDescription": 4000}
+# appInfo states whose localizations can still be edited. A live appInfo (READY_FOR_DISTRIBUTION) cannot:
+# the name then changes with the next version, on the new appInfo Apple makes for it.
+EDITABLE_APP_INFO_STATES = ("PREPARE_FOR_SUBMISSION", "DEVELOPER_REJECTED", "REJECTED", "METADATA_REJECTED",
+                            "INVALID_BINARY", "DEVELOPER_ACTION_NEEDED", "READY_FOR_REVIEW")
+
+
+def app_info_problems(info):
+    """What is wrong with app-info.json: missing fields and values over Apple's limits."""
+    problems = []
+    if not (info.get("locale") or "").strip():
+        problems.append("locale is empty")
+    for field, limit in APP_INFO_LIMITS.items():
+        value = info.get(field)
+        if value is None:
+            continue
+        if not isinstance(value, str) or not value.strip():
+            problems.append(f"{field} is empty (leave it out to keep what App Store Connect has)")
+        elif len(value) > limit:
+            problems.append(f"{field} is {len(value)} characters; the limit is {limit}")
+    if not any(info.get(f) is not None for f in APP_INFO_LIMITS):
+        problems.append("nothing to set: give name, subtitle and/or betaDescription")
+    return problems
+
+
+def editable_app_info(infos):
+    """The appInfo whose localizations can be edited, or None. Apple calls the state appStoreState (older) or state."""
+    for i in infos:
+        at = i.get("attributes", {})
+        if (at.get("state") or at.get("appStoreState")) in EDITABLE_APP_INFO_STATES:
+            return i
+    return None
+
+
+def plan_app_info_localization(app_info_id, existing_loc_id, locale, attrs):
+    if existing_loc_id:
+        return ("PATCH", f"/v1/appInfoLocalizations/{existing_loc_id}",
+                {"data": {"type": "appInfoLocalizations", "id": existing_loc_id, "attributes": attrs}})
+    return ("POST", "/v1/appInfoLocalizations",
+            {"data": {"type": "appInfoLocalizations", "attributes": dict(attrs, locale=locale),
+                      "relationships": {"appInfo": {"data": ref("appInfos", app_info_id)}}}})
+
+
+def plan_beta_app_localization(app, existing_loc_id, locale, description):
+    attrs = {"description": description[:4000]}
+    if existing_loc_id:
+        return ("PATCH", f"/v1/betaAppLocalizations/{existing_loc_id}",
+                {"data": {"type": "betaAppLocalizations", "id": existing_loc_id, "attributes": attrs}})
+    return ("POST", "/v1/betaAppLocalizations",
+            {"data": {"type": "betaAppLocalizations", "attributes": dict(attrs, locale=locale),
+                      "relationships": {"app": {"data": ref("apps", app)}}}})
 
 
 # Placeholders whose line is dropped from the notes when the value is not set.
@@ -334,26 +391,218 @@ def cmd_set_info(a, app, name):
     run_plan(a, f"Set test information for build {a.build}", steps, lines)
 
 
+def cmd_set_app_info(a, app, name):
+    """Name and subtitle on the editable appInfo, and the TestFlight beta app description. Reads first; changes with --yes."""
+    info = json.load(open(a.file))
+    problems = app_info_problems(info)
+    if problems:
+        die(f"{os.path.basename(a.file)}: " + "; ".join(problems))
+    locale = info["locale"].strip()
+    steps, lines = [], [f"App record now named \"{name}\" (`{a.bundle}`), locale {locale}, from {os.path.basename(a.file)}."]
+    store = {f: info[f].strip() for f in ("name", "subtitle") if info.get(f) is not None}
+    if store:
+        infos = call("GET", f"/v1/apps/{app}/appInfos")["data"]
+        editable = editable_app_info(infos)
+        states = ", ".join(str(i["attributes"].get("state") or i["attributes"].get("appStoreState")) for i in infos) or "none"
+        if not editable:
+            lines.append(f"**No editable appInfo** (states: {states}). The name and subtitle change with the next App Store "
+                         "version; skipped.")
+            if a.yes:
+                die("no editable appInfo; nothing applied")
+        else:
+            locs = call("GET", f"/v1/appInfos/{editable['id']}/appInfoLocalizations")["data"]
+            loc = next((l for l in locs if l["attributes"].get("locale") == locale), None)
+            now = loc["attributes"] if loc else {}
+            for f, v in store.items():
+                lines.append(f"{f}: \"{now.get(f) or ''}\" -> \"{v}\"" + (" (unchanged)" if now.get(f) == v else ""))
+            if any(now.get(f) != v for f, v in store.items()):
+                steps.append(plan_app_info_localization(editable["id"], loc["id"] if loc else None, locale, store))
+    if info.get("betaDescription") is not None:
+        text = info["betaDescription"].strip()
+        locs = call("GET", f"/v1/apps/{app}/betaAppLocalizations")["data"]
+        loc = next((l for l in locs if l["attributes"].get("locale") == locale), None)
+        old = (loc["attributes"].get("description") if loc else None) or ""
+        if old == text:
+            lines.append("TestFlight beta app description: unchanged.")
+        else:
+            lines.append(f"TestFlight beta app description ({len(old)} -> {len(text)} characters):")
+            lines += [f"    was > {l}" for l in old.splitlines()[:6]]
+            lines += [f"    new > {l}" for l in text.splitlines()[:12]]
+            steps.append(plan_beta_app_localization(app, loc["id"] if loc else None, locale, text))
+    if not steps:
+        say("### Set app info")
+        say("")
+        for l in lines:
+            say(f"- {l}")
+        say("")
+        say("**Nothing to change.**")
+        return
+    run_plan(a, f"Set app info for {name}", steps, lines)
+
+
+def call_soft(path):
+    """GET that returns (json, None) or (None, error text), never exits. Read-only."""
+    if not _tok["v"] or time.time() - _tok["at"] > 600:
+        _tok["v"], _tok["at"] = token(), time.time()
+    req = urllib.request.Request(API + path, method="GET", headers={"Authorization": "Bearer " + _tok["v"]})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            raw = r.read()
+            return (json.loads(raw) if raw else {}), None
+    except urllib.error.HTTPError as e:
+        detail = e.read().decode(errors="replace")
+        try:
+            detail = "; ".join(f"{x.get('title')}: {x.get('detail')}" for x in json.loads(detail)["errors"])
+        except Exception:
+            pass
+        return None, f"HTTP {e.code}: {detail}"
+
+
+def cmd_inspect(a, app, name):
+    """Read-only: everything Apple says about one version, including builds that are not VALID and build uploads."""
+    ver = a.version
+    say(f"### Inspect {name} (`{a.bundle}`), version {ver}")
+    say("")
+    r, err = call_soft(f"/v1/builds?filter[app]={app}&limit=200&sort=-uploadedDate&include=preReleaseVersion"
+                       "&fields[builds]=version,uploadedDate,processingState,expired,minOsVersion,usesNonExemptEncryption"
+                       "&fields[preReleaseVersions]=version")
+    say("**Builds (all processing states, newest first, up to 10):**")
+    if err:
+        say(f"- error: {err}")
+    else:
+        inc = r.get("included", [])
+        say("| Build | Version | Uploaded (UTC) | Processing | Expired |")
+        say("|---|---|---|---|---|")
+        for b in r["data"][:10]:
+            at, rel = b["attributes"], b.get("relationships", {})
+            pre = _incl(inc, "preReleaseVersions", (rel.get("preReleaseVersion", {}).get("data") or {}).get("id"))
+            say("| {} | {} | {} | {} | {} |".format(at.get("version"), pre["attributes"]["version"] if pre else "?",
+                (at.get("uploadedDate") or "?")[:16].replace("T", " "), at.get("processingState"), at.get("expired")))
+        n = [b for b in r["data"] if b["attributes"].get("processingState") != "VALID"]
+        say(f"- builds not VALID: {len(n)}")
+    say("")
+    for st in ("PROCESSING", "FAILED", "INVALID"):
+        r, err = call_soft(f"/v1/builds?filter[app]={app}&filter[processingState]={st}&limit=50&fields[builds]=version,uploadedDate,processingState")
+        say(f"**Builds with processingState {st}:** " + (f"error: {err}" if err else
+            (", ".join(f"{b['attributes']['version']} ({(b['attributes'].get('uploadedDate') or '?')[:16]})" for b in r["data"]) or "none")))
+    say("")
+    r, err = call_soft(f"/v1/preReleaseVersions?filter[app]={app}&filter[version]={ver}&include=builds")
+    say(f"**Pre-release version {ver}:** " + (f"error: {err}" if err else (f"{len(r['data'])} found, builds included: {len(r.get('included', []))}" if r["data"] else "not found")))
+    say("")
+    r, err = call_soft(f"/v1/apps/{app}/buildUploads?limit=20")
+    say("**Build uploads (/v1/apps/{id}/buildUploads):**")
+    if err:
+        say(f"- not readable: {err}")
+    else:
+        rows = r.get("data", [])
+        if not rows:
+            say("- none listed")
+        for u in rows[:20]:
+            at = u.get("attributes", {})
+            say("- " + json.dumps({k: at.get(k) for k in ("cfBundleShortVersionString", "cfBundleVersion", "platform", "createdDate", "state") if k in at}))
+            st = at.get("state") or {}
+            for k in ("errors", "warnings", "infos"):
+                for x in (st.get(k) or []):
+                    say(f"    {k[:-1]}: {x.get('code')}: {x.get('description')}")
+
+
+def plan_public_link(group_id, limit):
+    attrs = {"publicLinkEnabled": True, "feedbackEnabled": True}
+    if limit:
+        attrs.update({"publicLinkLimitEnabled": True, "publicLinkLimit": limit})
+    else:
+        attrs["publicLinkLimitEnabled"] = False
+    return ("PATCH", f"/v1/betaGroups/{group_id}", {"data": {"type": "betaGroups", "id": group_id, "attributes": attrs}})
+
+
+def cmd_groups(a, app, name):
+    """Read-only: beta groups with their settings. The public link itself is never printed."""
+    r, err = call_soft(f"/v1/apps/{app}/betaGroups?limit=100")
+    say(f"### Beta groups: {name} (`{a.bundle}`)")
+    say("")
+    if err:
+        say(f"- error: {err}")
+        return
+    say("| Group | Internal | Public link | Link limit | Feedback | All builds | Created |")
+    say("|---|---|---|---|---|---|---|")
+    for g in r["data"]:
+        at = g["attributes"]
+        lim = at.get("publicLinkLimit") if at.get("publicLinkLimitEnabled") else "none"
+        say("| {} | {} | {} | {} | {} | {} | {} |".format(at.get("name"), at.get("isInternalGroup"),
+            "enabled" if at.get("publicLinkEnabled") else "off", lim, at.get("feedbackEnabled"),
+            at.get("hasAccessToAllBuilds"), (at.get("createdDate") or "?")[:10]))
+    d, err = call_soft(f"/v1/apps/{app}/betaAppReviewDetail")
+    say("")
+    if err:
+        say(f"**Beta App Review details:** error: {err}")
+    else:
+        at = d["data"]["attributes"]
+        have = [f for f in REVIEW_FIELDS if (at.get(f) or "").strip()]
+        miss = [f for f in REVIEW_FIELDS if not (at.get(f) or "").strip()]
+        say(f"**Beta App Review details (app level):** set: {', '.join(have) or 'none'}; empty: {', '.join(miss) or 'none'}; "
+            f"notes {'set' if (at.get('notes') or '').strip() else 'empty'}; demo account required: {at.get('demoAccountRequired')}")
+
+
+def cmd_public_link(a, app, name):
+    g = find_group(app, a.group)
+    if g["attributes"].get("isInternalGroup"):
+        die(f"\"{a.group}\" is an internal group; a public link needs an external group")
+    now = "already enabled" if g["attributes"].get("publicLinkEnabled") else "off"
+    lines = [f"Turn on the public TestFlight link for the external group \"{a.group}\" (now: {now}), tester feedback on,"
+             + (f" limited to {a.limit} testers." if a.limit else " no tester limit."),
+             "Anyone with the link can install builds of this group once Beta App Review approves a build in it.",
+             "The link is not printed here; read it in App Store Connect when it is on."]
+    run_plan(a, f"Public link for \"{a.group}\"", [plan_public_link(g["id"], a.limit)], lines)
+
+
+def cmd_certificates(a):
+    """Read-only: how many signing certificates exist, by type. No names or ids are printed."""
+    certs, _ = get_all("/v1/certificates?limit=200&fields[certificates]=certificateType,expirationDate,activated")
+    by = {}
+    for c in certs:
+        at = c["attributes"]
+        by.setdefault(at.get("certificateType", "?"), []).append((at.get("expirationDate") or "?")[:10])
+    say(f"### Signing certificates: {len(certs)} in total")
+    say("")
+    say("| Type | Count | Expiry dates |")
+    say("|---|---|---|")
+    for t in sorted(by):
+        say("| {} | {} | {} |".format(t, len(by[t]), ", ".join(sorted(by[t]))))
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--bundle", default=os.environ.get("BUNDLE_ID", DEFAULT_BUNDLE))
     sub = p.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("status"); s.add_argument("--limit", type=int, default=25)
+    sub.add_parser("certificates")
+    sub.add_parser("groups")
+    s = sub.add_parser("public-link"); s.add_argument("--group", required=True); s.add_argument("--limit", type=int, default=0); s.add_argument("--yes", action="store_true")
+    s = sub.add_parser("inspect"); s.add_argument("--version", required=True)
     for n in ("add-to-group", "remove-from-group"):
         s = sub.add_parser(n); s.add_argument("--build", required=True); s.add_argument("--group", required=True); s.add_argument("--yes", action="store_true")
     for n in ("expire", "submit-beta-review"):
         s = sub.add_parser(n); s.add_argument("--build", required=True); s.add_argument("--yes", action="store_true")
     s = sub.add_parser("set-test-info"); s.add_argument("--build", required=True); s.add_argument("--yes", action="store_true")
     s.add_argument("--whats-new"); s.add_argument("--review-file"); s.add_argument("--locale", default="en-US")
+    s = sub.add_parser("set-app-info"); s.add_argument("--file", default=os.path.join(HERE, "app-info.json")); s.add_argument("--yes", action="store_true")
     a = p.parse_args(argv)
     for v in ("ASC_KEY_ID", "ASC_ISSUER_ID"):
         if not os.environ.get(v):
             sys.exit(f"missing secret {v}")
     if not (os.environ.get("ASC_KEY_PATH") or os.environ.get("ASC_KEY_P8_BASE64")):
         sys.exit("missing secret ASC_KEY_P8_BASE64")
+    if a.cmd == "certificates":
+        return cmd_certificates(a)
     app, name = app_id(a.bundle)
+    if a.cmd == "inspect":
+        return cmd_inspect(a, app, name)
+    if a.cmd == "groups":
+        return cmd_groups(a, app, name)
+    if a.cmd == "public-link":
+        return cmd_public_link(a, app, name)
     {"status": cmd_status, "add-to-group": cmd_add, "expire": cmd_expire, "submit-beta-review": cmd_submit,
-     "set-test-info": cmd_set_info,
+     "set-test-info": cmd_set_info, "set-app-info": cmd_set_app_info,
      "remove-from-group": lambda a, app, name: cmd_add(a, app, name, remove=True)}[a.cmd](a, app, name)
 
 

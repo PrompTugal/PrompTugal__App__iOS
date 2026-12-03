@@ -1,9 +1,13 @@
-PrompTugal for Web Summit Lisbon.
+PrompTugal: the news app of PrompTugal.news, AI and technology news from Portugal, read on your iPhone or iPad. No account needed. This beta is moving from the Lisbon summit to news by place, starting with the Algarve and its towns.
 
 Please try:
-- Today: tap "Try with sample data", or "I am not on the team" to read the agenda and news.
-- Agenda: open a session and add it to your schedule.
-- Ask: needs consent before the first message.
-- Settings > About: Privacy and Support links.
+- News: the latest stories and the newsletter. Every story opens its source.
+- Newsroom (in More, the round button at the top right; in the sidebar on iPad): the agents behind the PrompTugal.news sites, what each is doing now, read-only.
+- CI status (in More): how long a change takes to reach the website and TestFlight, and whether a newer build than yours is waiting in TestFlight.
+- Offline: read a story, then try airplane mode. Each screen says whether it shows live data, this device's copy or the copy built into the app.
+- The summit tabs (Now, My program, Explore, Map) are still there while the move happens.
 
-Tell us what is confusing or broken.
+Tell us with Send Beta Feedback (take a screenshot in the app, or open TestFlight): what was confusing, what was missing, and anything that broke. Please include what you were trying to do.
+
+Privacy: https://ios.app.promptugal.news/privacy.html
+Support: https://ios.app.promptugal.news/support.html

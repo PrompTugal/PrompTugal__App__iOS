@@ -18,7 +18,14 @@ public struct Card<Content: View>: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(Palette.card, in: RoundedRectangle(cornerRadius: Space.radius, style: .continuous))
             .overlay(RoundedRectangle(cornerRadius: Space.radius, style: .continuous)
-                .strokeBorder(Palette.rule.opacity(0.7), lineWidth: 0.5))
+                .strokeBorder(Palette.rule.opacity(Look.isSoft ? 0.45 : 0.7), lineWidth: 0.5))
+            .shadow(color: Look.isSoft ? Palette.ink.opacity(0.05) : .clear, radius: 9, y: 4)
+            // Soft look: cards ease in as they scroll into view.
+            .scrollTransition(.animated(.smooth)) { content, phase in
+                content
+                    .opacity(Look.isSoft && !phase.isIdentity ? 0.7 : 1)
+                    .scaleEffect(Look.isSoft && !phase.isIdentity ? 0.97 : 1)
+            }
     }
 }
 
@@ -67,9 +74,9 @@ public struct Kicker: View {
     public init(_ text: String, color: Color = Palette.red) { self.text = text; self.color = color }
 
     public var body: some View {
-        Text(text.uppercased())
+        Text(Look.isSoft ? text : text.uppercased())
             .font(Typo.kicker)
-            .tracking(1.4)
+            .tracking(Look.isSoft ? 0 : 1.4)
             .foregroundStyle(color)
     }
 }
@@ -346,15 +353,15 @@ public struct FreshnessLabel: View {
                 let updated = min(raw, context.date)
                 let stale = context.date.timeIntervalSince(updated) > staleAfter
                 Label {
-                    Text(failed ? "Offline · updated " : "Updated ")
-                        + Text(updated, format: .relative(presentation: .named, unitsStyle: .abbreviated))
+                    Text(failed ? String(localized: "Offline · updated", bundle: .module) : String(localized: "Updated", bundle: .module))
+                        + Text(" ") + Text(updated, format: .relative(presentation: .named, unitsStyle: .abbreviated))
                 } icon: {
                     Image(systemName: failed ? "wifi.slash" : (stale ? "clock.badge.exclamationmark" : "clock"))
                 }
                 .font(.caption)
                 .foregroundStyle(failed || stale ? Palette.amber : Palette.muted)
             } else if failed {
-                Label("Not loaded", systemImage: "wifi.slash").font(.caption).foregroundStyle(Palette.amber)
+                Label(String(localized: "Not loaded", bundle: .module), systemImage: "wifi.slash").font(.caption).foregroundStyle(Palette.amber)
             }
         }
     }
@@ -380,20 +387,20 @@ public struct StateView: View {
             case .idle, .loading:
                 VStack(spacing: Space.m) {
                     ProgressView()
-                    Text("Loading \(title)…").font(.footnote).foregroundStyle(Palette.muted)
+                    Text(String(localized: "Loading \(title)…", bundle: .module)).font(.footnote).foregroundStyle(Palette.muted)
                 }
                 .frame(maxWidth: .infinity, minHeight: 180)
             case .failed(let message):
                 ContentUnavailableView {
-                    Label("\(title.capitalized) unavailable", systemImage: "wifi.slash")
+                    Label(String(localized: "\(title.capitalized) unavailable", bundle: .module), systemImage: "wifi.slash")
                 } description: {
                     Text(message)
                 } actions: {
-                    if let retry { Button("Try again", action: retry).buttonStyle(.borderedProminent) }
+                    if let retry { Button(String(localized: "Try again", bundle: .module), action: retry).buttonStyle(.borderedProminent) }
                 }
             case .loaded:
-                ContentUnavailableView("Nothing here yet", systemImage: "tray",
-                                       description: Text("The \(title) is empty."))
+                ContentUnavailableView(String(localized: "Nothing here yet", bundle: .module), systemImage: "tray",
+                                       description: Text(String(localized: "The \(title) is empty.", bundle: .module)))
             }
         }
     }

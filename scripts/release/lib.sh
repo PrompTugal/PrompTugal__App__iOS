@@ -4,9 +4,10 @@
 # and never on a command line that `set -x` or a log would show.
 
 SUMMARY=${GITHUB_STEP_SUMMARY:-/dev/null}
-PROJECT=${PROJECT:-PrompTugal.xcodeproj}
-SCHEME=${SCHEME:-PrompTugal}
-APP_NAME=${APP_NAME:-PrompTugal}
+# The app being built comes from apps.json (the workflows pass these; APP_NAME is required by the scripts that name files). No defaults: the
+# project moved to Apps/Team, and a stale default would build or sign the wrong app.
+: "${PROJECT:?PROJECT is not set (project of the app, from apps.json)}"
+: "${SCHEME:?SCHEME is not set (scheme of the app, from apps.json)}"
 OUT=${OUT:-${RUNNER_TEMP:-$PWD/build}/release}
 LOGS=${LOGS:-$OUT/logs}
 
@@ -26,7 +27,7 @@ run_logged() {
   if [ "$status" -eq 0 ]; then summary "### ✅ $title"; return 0; fi
   local errs
   errs=$(grep -E "error:|\*\* (ARCHIVE|BUILD|EXPORT) FAILED|No profiles for|requires a provisioning profile|doesn't match|Provisioning profile" "$log" \
-          | sed -E "s#${GITHUB_WORKSPACE:-$PWD}/##g" | awk '!seen[$0]++' | head -60)
+          | sed -E "s#${GITHUB_WORKSPACE:-$PWD}/##g" | awk '!seen[$0]++' | awk 'NR<=60')
   { echo "### ❌ $title (exit $status)"; echo; echo '```'; echo "$errs"; echo '```'
     echo; echo "Full log: the \`release-logs\` artifact, file \`$(basename "$log")\`."; } >> "$SUMMARY"
   echo "===== $title failed (exit $status) ====="; echo "$errs"; echo "===== end ====="

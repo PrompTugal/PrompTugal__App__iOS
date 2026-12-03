@@ -1,0 +1,981 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		1F3A661E8BAD652C582DA133 /* PrompTugalApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F77B7572332898E66E5B40C /* PrompTugalApp.swift */; };
+		77D3C190A835D36AFA6FAB79 /* PTCore in Frameworks */ = {isa = PBXBuildFile; productRef = 3FBF59D84B6C3C73D057680C /* PTCore */; };
+		658EA48FB57CDEEE53D18D39 /* PTWeb in Frameworks */ = {isa = PBXBuildFile; productRef = 8A93070012CAAE110C411763 /* PTWeb */; };
+		6F535B60419336268D50532F /* PTAgenda in Frameworks */ = {isa = PBXBuildFile; productRef = 5B2A64C666B79D74E8E76CBC /* PTAgenda */; };
+		5B2719121FAAE433CDC36721 /* PTNews in Frameworks */ = {isa = PBXBuildFile; productRef = 8CA679B880DAE215C2AF5ED5 /* PTNews */; };
+		AD62C18680AF9EC5A07E5B5A /* PrompTugalWidgets.appex in Embed */ = {isa = PBXBuildFile; fileRef = 0485B70324B3CAF2A57E8008 /* PrompTugalWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		A3DB1CA94FAE24CD2F779D42 /* PTNowNext in Frameworks */ = {isa = PBXBuildFile; productRef = 32154EC416734B3A20FF1516 /* PTNowNext */; };
+		FA989053DC0B7A670553676E /* PrompTugalIntents.appex in Embed */ = {isa = PBXBuildFile; fileRef = 6C6F5DFA30844948E2F80344 /* PrompTugalIntents.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		BDF15758967827341EB8892C /* PTNowNext in Frameworks */ = {isa = PBXBuildFile; productRef = 96AD954C7DFBE4B782BD54D8 /* PTNowNext */; };
+		E61982BA70FD0A0841506D63 /* PTDeck in Frameworks */ = {isa = PBXBuildFile; productRef = BA97653A6021BA60AD1358C3 /* PTDeck */; };
+		41F3140167275E1411C25A46 /* PTSync in Frameworks */ = {isa = PBXBuildFile; productRef = 25F7334D79311F8220A3AB98 /* PTSync */; };
+		96EBAAC776C340EC141E0E69 /* PTExplore in Frameworks */ = {isa = PBXBuildFile; productRef = F72F20E84309FB59E1978852 /* PTExplore */; };
+		5A1C0F3E9B2D4C6E8F0A1B2C /* PTPlaces in Frameworks */ = {isa = PBXBuildFile; productRef = 5A1C0F3E9B2D4C6E8F0A1B2D /* PTPlaces */; };
+		A1C0DE5E0C0A1F0000000001 /* PTLocal in Frameworks */ = {isa = PBXBuildFile; productRef = A1C0DE5E0C0A1F0000000003 /* PTLocal */; };
+		A1C0DE5E0C0A1F0000000101 /* PTTalk in Frameworks */ = {isa = PBXBuildFile; productRef = A1C0DE5E0C0A1F0000000103 /* PTTalk */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		F8C73575A7A6A19AB1405553 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 3D1B7B65E5A391DE11054994 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C42BBFBFA7E400E628E67134;
+			remoteInfo = PrompTugal;
+		};
+		FE50A5FBF00CF6D27CA1AACB /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 3D1B7B65E5A391DE11054994 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C42BBFBFA7E400E628E67134;
+			remoteInfo = PrompTugal;
+		};
+		D82A9FBA6AE1562492F80F6B /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 3D1B7B65E5A391DE11054994 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 281A8D4D22CEFAAC424D3F11;
+			remoteInfo = PrompTugalWidgets;
+		};
+		02E081EF9D04B92643A44371 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 3D1B7B65E5A391DE11054994 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 60E7667C1B4E419A08D5E34E;
+			remoteInfo = PrompTugalIntents;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		D741540C8F35E20B7BF69DB9 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				AD62C18680AF9EC5A07E5B5A /* PrompTugalWidgets.appex in Embed */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9DDF65C75FD6BBED3D7BA460 /* Embed ExtensionKit Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(EXTENSIONS_FOLDER_PATH)";
+			dstSubfolderSpec = 16;
+			files = (
+				FA989053DC0B7A670553676E /* PrompTugalIntents.appex in Embed */,
+			);
+			name = "Embed ExtensionKit Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		0D08D33B90E2593AC336F1CD /* PrompTugal.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PrompTugal.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		62385C59273EE55AFA88D2C5 /* PrompTugalTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PrompTugalTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		0A8D29CF7EFF87A0CDB981F2 /* PrompTugalUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PrompTugalUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		5F77B7572332898E66E5B40C /* PrompTugalApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrompTugalApp.swift; sourceTree = "<group>"; };
+		C5443ECAB7D4F84049BEE315 /* PrompTugal.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = PrompTugal.xcconfig; sourceTree = "<group>"; };
+		C49BA95E746809D084900CB4 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		333310F24A95B1462843FAB0 /* PrompTugal.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = PrompTugal.entitlements; sourceTree = "<group>"; };
+		0485B70324B3CAF2A57E8008 /* PrompTugalWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = PrompTugalWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		6C6F5DFA30844948E2F80344 /* PrompTugalIntents.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.extensionkit-extension"; includeInIndex = 0; path = PrompTugalIntents.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		6F7F5B6477771DF67ACEDF98 /* PrompTugalWidgets.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = PrompTugalWidgets.xcconfig; sourceTree = "<group>"; };
+		173BAAD3DFD7FC9492D6BAC9 /* PrompTugalWidgets.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = PrompTugalWidgets.entitlements; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		1E8648FB69DC47228A095984 /* Exceptions for "Widgets" folder in "PrompTugalWidgets" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 281A8D4D22CEFAAC424D3F11 /* PrompTugalWidgets */;
+		};
+		2D6ABD781A05ADC494690EA7 /* Exceptions for "Intents" folder in "PrompTugalIntents" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 60E7667C1B4E419A08D5E34E /* PrompTugalIntents */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		E9107D2D073DF2248736FA42 /* Shell */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Shell;
+			sourceTree = "<group>";
+		};
+		523E7C8792792EE86478AF95 /* App */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = App;
+			sourceTree = "<group>";
+		};
+		BC4E976463CB6D4FC1A867C6 /* Resources */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		EE7292B7BF0ED91485087DF6 /* PrompTugalTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = PrompTugalTests;
+			sourceTree = "<group>";
+		};
+		782AFEF8406860F059472FD3 /* PrompTugalUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = PrompTugalUITests;
+			sourceTree = "<group>";
+		};
+		6CFE3E6C214F9403F25A558B /* Widgets */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				1E8648FB69DC47228A095984 /* Exceptions for "Widgets" folder in "PrompTugalWidgets" target */,
+			);
+			path = Widgets;
+			sourceTree = "<group>";
+		};
+		284FAE64B7A9293CC58C7F3A /* Intents */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				2D6ABD781A05ADC494690EA7 /* Exceptions for "Intents" folder in "PrompTugalIntents" target */,
+			);
+			path = Intents;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		B72D14A8ACED880A8D3677F8 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				77D3C190A835D36AFA6FAB79 /* PTCore in Frameworks */,
+				658EA48FB57CDEEE53D18D39 /* PTWeb in Frameworks */,
+				6F535B60419336268D50532F /* PTAgenda in Frameworks */,
+				5B2719121FAAE433CDC36721 /* PTNews in Frameworks */,
+				E61982BA70FD0A0841506D63 /* PTDeck in Frameworks */,
+				41F3140167275E1411C25A46 /* PTSync in Frameworks */,
+				96EBAAC776C340EC141E0E69 /* PTExplore in Frameworks */,
+				5A1C0F3E9B2D4C6E8F0A1B2C /* PTPlaces in Frameworks */,
+				A1C0DE5E0C0A1F0000000001 /* PTLocal in Frameworks */,
+				A1C0DE5E0C0A1F0000000101 /* PTTalk in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C78D661E3E5106F8B0639CC7 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4816575739A5FB2E984915E8 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BDD8E5E2CD88A6F5EF2B0FFA /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A3DB1CA94FAE24CD2F779D42 /* PTNowNext in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		26B79C23DDC7CF27B5374D6E /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BDF15758967827341EB8892C /* PTNowNext in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		65CCBA4E2DCC6554277539EE = {
+			isa = PBXGroup;
+			children = (
+				5F77B7572332898E66E5B40C /* PrompTugalApp.swift */,
+				C5443ECAB7D4F84049BEE315 /* PrompTugal.xcconfig */,
+				C49BA95E746809D084900CB4 /* Info.plist */,
+				333310F24A95B1462843FAB0 /* PrompTugal.entitlements */,
+				E9107D2D073DF2248736FA42 /* Shell */,
+				523E7C8792792EE86478AF95 /* App */,
+				BC4E976463CB6D4FC1A867C6 /* Resources */,
+				6CFE3E6C214F9403F25A558B /* Widgets */,
+				284FAE64B7A9293CC58C7F3A /* Intents */,
+				24288DB35CBEA772A356201E /* Config */,
+				EE7292B7BF0ED91485087DF6 /* PrompTugalTests */,
+				782AFEF8406860F059472FD3 /* PrompTugalUITests */,
+				6184002F36CB9470245CDFFC /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		6184002F36CB9470245CDFFC /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				0D08D33B90E2593AC336F1CD /* PrompTugal.app */,
+				0485B70324B3CAF2A57E8008 /* PrompTugalWidgets.appex */,
+				6C6F5DFA30844948E2F80344 /* PrompTugalIntents.appex */,
+				62385C59273EE55AFA88D2C5 /* PrompTugalTests.xctest */,
+				0A8D29CF7EFF87A0CDB981F2 /* PrompTugalUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		24288DB35CBEA772A356201E /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				6F7F5B6477771DF67ACEDF98 /* PrompTugalWidgets.xcconfig */,
+				173BAAD3DFD7FC9492D6BAC9 /* PrompTugalWidgets.entitlements */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		C42BBFBFA7E400E628E67134 /* PrompTugal */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F2BD71090B10A0C00163F961 /* Build configuration list for PBXNativeTarget "PrompTugal" */;
+			buildPhases = (
+				F548A5E00174CE2465CCEADD /* Sources */,
+				B72D14A8ACED880A8D3677F8 /* Frameworks */,
+				993399F14CF0C9CC050E2790 /* Resources */,
+				D741540C8F35E20B7BF69DB9 /* Embed Foundation Extensions */,
+				9DDF65C75FD6BBED3D7BA460 /* Embed ExtensionKit Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				CB1D9406013A1F36B2D59296 /* PBXTargetDependency */,
+				159447E24F037E79232AB7A0 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				E9107D2D073DF2248736FA42 /* Shell */,
+				523E7C8792792EE86478AF95 /* App */,
+				BC4E976463CB6D4FC1A867C6 /* Resources */,
+			);
+			name = PrompTugal;
+			packageProductDependencies = (
+				3FBF59D84B6C3C73D057680C /* PTCore */,
+				8A93070012CAAE110C411763 /* PTWeb */,
+				5B2A64C666B79D74E8E76CBC /* PTAgenda */,
+				8CA679B880DAE215C2AF5ED5 /* PTNews */,
+				BA97653A6021BA60AD1358C3 /* PTDeck */,
+				25F7334D79311F8220A3AB98 /* PTSync */,
+				F72F20E84309FB59E1978852 /* PTExplore */,
+				5A1C0F3E9B2D4C6E8F0A1B2D /* PTPlaces */,
+				A1C0DE5E0C0A1F0000000003 /* PTLocal */,
+				A1C0DE5E0C0A1F0000000103 /* PTTalk */,
+			);
+			productName = PrompTugal;
+			productReference = 0D08D33B90E2593AC336F1CD;
+			productType = "com.apple.product-type.application";
+		};
+		A8782B35500E350FE24C0CEB /* PrompTugalTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 636B9C4B619B5AD6C3B93EBC /* Build configuration list for PBXNativeTarget "PrompTugalTests" */;
+			buildPhases = (
+				A1727AA74D12F4175986787B /* Sources */,
+				C78D661E3E5106F8B0639CC7 /* Frameworks */,
+				B22586A2CB91DFFB766BAB3E /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				5430E3A29FDB1BAEF3836230 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				EE7292B7BF0ED91485087DF6 /* PrompTugalTests */,
+			);
+			name = PrompTugalTests;
+			packageProductDependencies = (
+			);
+			productName = PrompTugalTests;
+			productReference = 62385C59273EE55AFA88D2C5;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		9C75BE0784ED2694C6FBF502 /* PrompTugalUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0BAFA21B48C45F90B6429783 /* Build configuration list for PBXNativeTarget "PrompTugalUITests" */;
+			buildPhases = (
+				EE2F16B6780A6F5493730C48 /* Sources */,
+				4816575739A5FB2E984915E8 /* Frameworks */,
+				BF6BD334D63488AA09DD50C8 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				9FEC24F86EF4A39CF52E8E39 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				782AFEF8406860F059472FD3 /* PrompTugalUITests */,
+			);
+			name = PrompTugalUITests;
+			packageProductDependencies = (
+			);
+			productName = PrompTugalUITests;
+			productReference = 0A8D29CF7EFF87A0CDB981F2;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		281A8D4D22CEFAAC424D3F11 /* PrompTugalWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A3DF9FD1B296AE9363FE7F67 /* Build configuration list for PBXNativeTarget "PrompTugalWidgets" */;
+			buildPhases = (
+				C64D94DFE431B8D523723842 /* Sources */,
+				BDD8E5E2CD88A6F5EF2B0FFA /* Frameworks */,
+				1DCCD0C23B12E4D81A7B5CAD /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				6CFE3E6C214F9403F25A558B /* Widgets */,
+			);
+			name = PrompTugalWidgets;
+			packageProductDependencies = (
+				32154EC416734B3A20FF1516 /* PTNowNext */,
+			);
+			productName = PrompTugalWidgets;
+			productReference = 0485B70324B3CAF2A57E8008 /* PrompTugalWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		60E7667C1B4E419A08D5E34E /* PrompTugalIntents */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 82E445771E83D64782CC5DA1 /* Build configuration list for PBXNativeTarget "PrompTugalIntents" */;
+			buildPhases = (
+				15D484199298F120E2F44114 /* Sources */,
+				26B79C23DDC7CF27B5374D6E /* Frameworks */,
+				8878093D7ED557C9A745709B /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				284FAE64B7A9293CC58C7F3A /* Intents */,
+			);
+			name = PrompTugalIntents;
+			packageProductDependencies = (
+				96AD954C7DFBE4B782BD54D8 /* PTNowNext */,
+			);
+			productName = PrompTugalIntents;
+			productReference = 6C6F5DFA30844948E2F80344 /* PrompTugalIntents.appex */;
+			productType = "com.apple.product-type.extensionkit-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		3D1B7B65E5A391DE11054994 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastSwiftUpdateCheck = 2600;
+				LastUpgradeCheck = 2600;
+				TargetAttributes = {
+					C42BBFBFA7E400E628E67134 = {
+						CreatedOnToolsVersion = 26.0;
+					};
+					281A8D4D22CEFAAC424D3F11 = {
+						CreatedOnToolsVersion = 26.0;
+					};
+					60E7667C1B4E419A08D5E34E = {
+						CreatedOnToolsVersion = 26.0;
+					};
+					A8782B35500E350FE24C0CEB = {
+						CreatedOnToolsVersion = 26.0;
+						TestTargetID = C42BBFBFA7E400E628E67134;
+					};
+					9C75BE0784ED2694C6FBF502 = {
+						CreatedOnToolsVersion = 26.0;
+						TestTargetID = C42BBFBFA7E400E628E67134;
+					};
+				};
+			};
+			buildConfigurationList = C73990C1F2F3903540359E3A /* Build configuration list for PBXProject "PrompTugal" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+				"en-GB",
+				"pt-PT",
+			);
+			mainGroup = 65CCBA4E2DCC6554277539EE;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				D32388C5AC695BC518C0E4ED /* XCLocalSwiftPackageReference "../../Packages/PTCore" */,
+				B7CC0845F371F3AC7463DA3B /* XCLocalSwiftPackageReference "../../Packages/PTWeb" */,
+				E0A0E149DD8F39A2BD3E95E5 /* XCLocalSwiftPackageReference "../../Packages/PTAgenda" */,
+				689CF41318B6542F4B8EB9FE /* XCLocalSwiftPackageReference "../../Packages/PTNews" */,
+				DC41243FFBC2582D768EE8C6 /* XCLocalSwiftPackageReference "../../Packages/PTNowNext" */,
+				7080FAAC64CAE38D5EFD955D /* XCLocalSwiftPackageReference "../../Packages/SGitVault" */,
+				6AC76268297E1BF2D587C5D3 /* XCLocalSwiftPackageReference "../../Packages/PTDeck" */,
+				68F21D0D111DF6468DFC0904 /* XCLocalSwiftPackageReference "../../Packages/PTSync" */,
+				74304D6E9A5485D46D560243 /* XCLocalSwiftPackageReference "../../Packages/PTExplore" */,
+				5A1C0F3E9B2D4C6E8F0A1B2E /* XCLocalSwiftPackageReference "../../Packages/PTPlaces" */,
+				A1C0DE5E0C0A1F0000000002 /* XCLocalSwiftPackageReference "../../Packages/PTLocal" */,
+				A1C0DE5E0C0A1F0000000105 /* XCLocalSwiftPackageReference "../../Packages/PTVaultUI" */,
+				A1C0DE5E0C0A1F0000000104 /* XCLocalSwiftPackageReference "../../Packages/PTLanes" */,
+				A1C0DE5E0C0A1F0000000102 /* XCLocalSwiftPackageReference "../../Packages/PTTalk" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 6184002F36CB9470245CDFFC /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				C42BBFBFA7E400E628E67134 /* PrompTugal */,
+				281A8D4D22CEFAAC424D3F11 /* PrompTugalWidgets */,
+				60E7667C1B4E419A08D5E34E /* PrompTugalIntents */,
+				A8782B35500E350FE24C0CEB /* PrompTugalTests */,
+				9C75BE0784ED2694C6FBF502 /* PrompTugalUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		993399F14CF0C9CC050E2790 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B22586A2CB91DFFB766BAB3E /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BF6BD334D63488AA09DD50C8 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		1DCCD0C23B12E4D81A7B5CAD /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8878093D7ED557C9A745709B /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		F548A5E00174CE2465CCEADD /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1F3A661E8BAD652C582DA133 /* PrompTugalApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A1727AA74D12F4175986787B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		EE2F16B6780A6F5493730C48 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C64D94DFE431B8D523723842 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		15D484199298F120E2F44114 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		5430E3A29FDB1BAEF3836230 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = C42BBFBFA7E400E628E67134 /* PrompTugal */;
+			targetProxy = F8C73575A7A6A19AB1405553 /* PBXContainerItemProxy */;
+		};
+		9FEC24F86EF4A39CF52E8E39 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = C42BBFBFA7E400E628E67134 /* PrompTugal */;
+			targetProxy = FE50A5FBF00CF6D27CA1AACB /* PBXContainerItemProxy */;
+		};
+		CB1D9406013A1F36B2D59296 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 281A8D4D22CEFAAC424D3F11 /* PrompTugalWidgets */;
+			targetProxy = D82A9FBA6AE1562492F80F6B /* PBXContainerItemProxy */;
+		};
+		159447E24F037E79232AB7A0 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 60E7667C1B4E419A08D5E34E /* PrompTugalIntents */;
+			targetProxy = 02E081EF9D04B92643A44371 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		8D2C6DD73D7E46BEEE91AF1C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MARKETING_VERSION = 0.4.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		DB30797C1CD0061CC2364A57 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MARKETING_VERSION = 0.4.0;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 5.0;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		340B52DFBC4077F92D5AA3E7 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = C5443ECAB7D4F84049BEE315 /* PrompTugal.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = PrompTugal.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = PrompTugal;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.news";
+				INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace = YES;
+				INFOPLIST_KEY_NSCalendarsWriteOnlyAccessUsageDescription = "PrompTugal adds the sessions you pick to your calendar when you ask it to.";
+				INFOPLIST_KEY_NSCameraUsageDescription = "PrompTugal reads the sign-in QR code your conductor gives you, only when you ask it to.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "PrompTugal records an interview when you ask it to, to send as a draft to the newsroom.";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "PrompTugal transcribes your recorded interview on this device.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = NO;
+				INFOPLIST_KEY_UIFileSharingEnabled = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = news.promptugal.reader;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		A5D1FF006C9B66C098AD93B0 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = C5443ECAB7D4F84049BEE315 /* PrompTugal.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = PrompTugal.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = PrompTugal;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.news";
+				INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace = YES;
+				INFOPLIST_KEY_NSCalendarsWriteOnlyAccessUsageDescription = "PrompTugal adds the sessions you pick to your calendar when you ask it to.";
+				INFOPLIST_KEY_NSCameraUsageDescription = "PrompTugal reads the sign-in QR code your conductor gives you, only when you ask it to.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "PrompTugal records an interview when you ask it to, to send as a draft to the newsroom.";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "PrompTugal transcribes your recorded interview on this device.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = NO;
+				INFOPLIST_KEY_UIFileSharingEnabled = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = news.promptugal.reader;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		242E8D8A2A85CB40D97AEF48 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = C5443ECAB7D4F84049BEE315 /* PrompTugal.xcconfig */;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = news.promptugal.reader.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/PrompTugal.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/PrompTugal";
+			};
+			name = Debug;
+		};
+		B304AF03039CEE06335DD6F7 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = C5443ECAB7D4F84049BEE315 /* PrompTugal.xcconfig */;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = news.promptugal.reader.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = PrompTugal;
+			};
+			name = Debug;
+		};
+		59856414726ABE1C41648523 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = C5443ECAB7D4F84049BEE315 /* PrompTugal.xcconfig */;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = news.promptugal.reader.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/PrompTugal.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/PrompTugal";
+			};
+			name = Release;
+		};
+		5BF1D60E80885F69F3791B47 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = C5443ECAB7D4F84049BEE315 /* PrompTugal.xcconfig */;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = news.promptugal.reader.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = PrompTugal;
+			};
+			name = Release;
+		};
+		B73CA7A0E42F196A137B6992 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 6F7F5B6477771DF67ACEDF98 /* PrompTugalWidgets.xcconfig */;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Widgets/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = PrompTugal;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = news.promptugal.reader.widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		C9917C8D6120F5C427290C25 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 6F7F5B6477771DF67ACEDF98 /* PrompTugalWidgets.xcconfig */;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Widgets/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = PrompTugal;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = news.promptugal.reader.widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		BC037556774B193CEE3B337B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 6F7F5B6477771DF67ACEDF98 /* PrompTugalWidgets.xcconfig */;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Intents/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = PrompTugal;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = news.promptugal.reader.intents;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		7EEC50DAC62FDCFD1904F5F3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 6F7F5B6477771DF67ACEDF98 /* PrompTugalWidgets.xcconfig */;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Intents/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = PrompTugal;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = news.promptugal.reader.intents;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		C73990C1F2F3903540359E3A /* Build configuration list for PBXProject "PrompTugal" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8D2C6DD73D7E46BEEE91AF1C /* Debug */,
+				DB30797C1CD0061CC2364A57 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F2BD71090B10A0C00163F961 /* Build configuration list for PBXNativeTarget "PrompTugal" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				340B52DFBC4077F92D5AA3E7 /* Debug */,
+				A5D1FF006C9B66C098AD93B0 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		636B9C4B619B5AD6C3B93EBC /* Build configuration list for PBXNativeTarget "PrompTugalTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				242E8D8A2A85CB40D97AEF48 /* Debug */,
+				59856414726ABE1C41648523 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		0BAFA21B48C45F90B6429783 /* Build configuration list for PBXNativeTarget "PrompTugalUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B304AF03039CEE06335DD6F7 /* Debug */,
+				5BF1D60E80885F69F3791B47 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A3DF9FD1B296AE9363FE7F67 /* Build configuration list for PBXNativeTarget "PrompTugalWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B73CA7A0E42F196A137B6992 /* Debug */,
+				C9917C8D6120F5C427290C25 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		82E445771E83D64782CC5DA1 /* Build configuration list for PBXNativeTarget "PrompTugalIntents" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BC037556774B193CEE3B337B /* Debug */,
+				7EEC50DAC62FDCFD1904F5F3 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		D32388C5AC695BC518C0E4ED /* XCLocalSwiftPackageReference "../../Packages/PTCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../../Packages/PTCore;
+		};
+		B7CC0845F371F3AC7463DA3B /* XCLocalSwiftPackageReference "../../Packages/PTWeb" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../../Packages/PTWeb;
+		};
+		E0A0E149DD8F39A2BD3E95E5 /* XCLocalSwiftPackageReference "../../Packages/PTAgenda" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../../Packages/PTAgenda;
+		};
+		689CF41318B6542F4B8EB9FE /* XCLocalSwiftPackageReference "../../Packages/PTNews" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../../Packages/PTNews;
+		};
+		6AC76268297E1BF2D587C5D3 /* XCLocalSwiftPackageReference "../../Packages/PTDeck" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../../Packages/PTDeck;
+		};
+		68F21D0D111DF6468DFC0904 /* XCLocalSwiftPackageReference "../../Packages/PTSync" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../../Packages/PTSync;
+		};
+		DC41243FFBC2582D768EE8C6 /* XCLocalSwiftPackageReference "../../Packages/PTNowNext" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../../Packages/PTNowNext;
+		};
+		7080FAAC64CAE38D5EFD955D /* XCLocalSwiftPackageReference "../../Packages/SGitVault" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../../Packages/SGitVault;
+		};
+		74304D6E9A5485D46D560243 /* XCLocalSwiftPackageReference "../../Packages/PTExplore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../../Packages/PTExplore;
+		};
+		5A1C0F3E9B2D4C6E8F0A1B2E /* XCLocalSwiftPackageReference "../../Packages/PTPlaces" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../../Packages/PTPlaces;
+		};
+		A1C0DE5E0C0A1F0000000002 /* XCLocalSwiftPackageReference "../../Packages/PTLocal" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../../Packages/PTLocal;
+		};
+		A1C0DE5E0C0A1F0000000105 /* XCLocalSwiftPackageReference "../../Packages/PTVaultUI" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../../Packages/PTVaultUI;
+		};
+		A1C0DE5E0C0A1F0000000104 /* XCLocalSwiftPackageReference "../../Packages/PTLanes" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../../Packages/PTLanes;
+		};
+		A1C0DE5E0C0A1F0000000102 /* XCLocalSwiftPackageReference "../../Packages/PTTalk" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../../Packages/PTTalk;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		3FBF59D84B6C3C73D057680C /* PTCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D32388C5AC695BC518C0E4ED /* XCLocalSwiftPackageReference "../../Packages/PTCore" */;
+			productName = PTCore;
+		};
+		8A93070012CAAE110C411763 /* PTWeb */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = B7CC0845F371F3AC7463DA3B /* XCLocalSwiftPackageReference "../../Packages/PTWeb" */;
+			productName = PTWeb;
+		};
+		5B2A64C666B79D74E8E76CBC /* PTAgenda */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = E0A0E149DD8F39A2BD3E95E5 /* XCLocalSwiftPackageReference "../../Packages/PTAgenda" */;
+			productName = PTAgenda;
+		};
+		8CA679B880DAE215C2AF5ED5 /* PTNews */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 689CF41318B6542F4B8EB9FE /* XCLocalSwiftPackageReference "../../Packages/PTNews" */;
+			productName = PTNews;
+		};
+		32154EC416734B3A20FF1516 /* PTNowNext */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = DC41243FFBC2582D768EE8C6 /* XCLocalSwiftPackageReference "../../Packages/PTNowNext" */;
+			productName = PTNowNext;
+		};
+		96AD954C7DFBE4B782BD54D8 /* PTNowNext */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = DC41243FFBC2582D768EE8C6 /* XCLocalSwiftPackageReference "../../Packages/PTNowNext" */;
+			productName = PTNowNext;
+		};
+		BA97653A6021BA60AD1358C3 /* PTDeck */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 6AC76268297E1BF2D587C5D3 /* XCLocalSwiftPackageReference "../../Packages/PTDeck" */;
+			productName = PTDeck;
+		};
+		25F7334D79311F8220A3AB98 /* PTSync */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 68F21D0D111DF6468DFC0904 /* XCLocalSwiftPackageReference "../../Packages/PTSync" */;
+			productName = PTSync;
+		};
+		F72F20E84309FB59E1978852 /* PTExplore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 74304D6E9A5485D46D560243 /* XCLocalSwiftPackageReference "../../Packages/PTExplore" */;
+			productName = PTExplore;
+		};
+		5A1C0F3E9B2D4C6E8F0A1B2D /* PTPlaces */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 5A1C0F3E9B2D4C6E8F0A1B2E /* XCLocalSwiftPackageReference "../../Packages/PTPlaces" */;
+			productName = PTPlaces;
+		};
+		A1C0DE5E0C0A1F0000000003 /* PTLocal */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A1C0DE5E0C0A1F0000000002 /* XCLocalSwiftPackageReference "../../Packages/PTLocal" */;
+			productName = PTLocal;
+		};
+		A1C0DE5E0C0A1F0000000103 /* PTTalk */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A1C0DE5E0C0A1F0000000102 /* XCLocalSwiftPackageReference "../../Packages/PTTalk" */;
+			productName = PTTalk;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 3D1B7B65E5A391DE11054994 /* Project object */;
+}

@@ -1,0 +1,96 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "Built-in copy": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cópia incluída na app"
+          }
+        }
+      }
+    },
+    "Follow a town in PrompTugal.news": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siga uma terra no PrompTugal.news"
+          }
+        }
+      }
+    },
+    "My town": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A minha terra"
+          }
+        }
+      }
+    },
+    "No local story yet": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ainda sem notícia local"
+          }
+        }
+      }
+    },
+    "Open PrompTugal.news and follow your town.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abra o PrompTugal.news e siga a sua terra."
+          }
+        }
+      }
+    },
+    "Saved copy": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cópia guardada"
+          }
+        }
+      }
+    },
+    "The latest local AI story from the towns you follow, with its source.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A notícia local de IA mais recente das terras que segue, com a fonte."
+          }
+        }
+      }
+    },
+    "Today": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hoje"
+          }
+        }
+      }
+    },
+    "Yesterday": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ontem"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

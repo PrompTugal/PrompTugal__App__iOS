@@ -48,7 +48,10 @@ DEFAULT_CONFIG = {
 
 
 def sh(*args):
-    return subprocess.run(args, capture_output=True, text=True)
+    try:
+        return subprocess.run(args, capture_output=True, text=True)
+    except FileNotFoundError:   # e.g. no gh on this machine
+        return subprocess.CompletedProcess(args, 127, "", f"{args[0]}: not found")
 
 
 def load_config(root="."):
@@ -141,20 +144,76 @@ def diff_range(env):
     return None
 
 
+IGNORED_DIRS = ("briefs/", "website/")
+
+
+def relevant(files):
+    """Docs, the site and VERSION cannot change an app. (ios.yml's path filters say the same.)"""
+    return [f for f in files if not f.startswith(IGNORED_DIRS) and f != "VERSION" and not ("/" not in f and f.endswith(".md"))]
+
+
 def files_between(base, head):
     r = sh("git", "diff", "--name-only", base, head)
-    return r.stdout.split() if r.returncode == 0 else None
+    return relevant(r.stdout.split()) if r.returncode == 0 else None
+
+
+def is_branch_push(env):
+    """A push to a work branch (night/**, split/**, ...): not dev or main, not a pull request, tag or manual run."""
+    ref = env.get("REF", "")
+    return env.get("EVENT_NAME") == "push" and ref.startswith("refs/heads/") and ref not in ("refs/heads/dev", "refs/heads/main")
+
+
+def narrow_config_change(files, base_cfg, head_cfg, all_paths):
+    """On a branch push, apps.json alone no longer means every app. It stands for what changed in it:
+    each package whose entry is new or changed (as a file in that package) and each app whose entry is
+    new or changed (as a file in that app's first path). A change to the "all" list itself still means
+    everything. Other paths in "all" (workflows, scripts) are left as they are. Returns the new file list."""
+    if "apps.json" not in files or base_cfg is None or head_cfg is None:
+        return files
+    if base_cfg.get("all") != head_cfg.get("all"):
+        return files
+    out = [f for f in files if f != "apps.json"]
+    old_pk, old_apps = base_cfg.get("packages", {}), base_cfg.get("apps", {})
+    for name, entry in head_cfg.get("packages", {}).items():
+        if old_pk.get(name) != entry:
+            out.append(entry["path"].rstrip("/") + "/Package.swift")
+    for key, entry in head_cfg.get("apps", {}).items():
+        if old_apps.get(key) != entry:
+            first = (entry.get("paths") or [os.path.dirname(entry.get("project", key))])[0]
+            out.append(first.rstrip("/") + "/apps.json")
+    return sorted(set(out))
+
+
+def config_at(rev):
+    r = sh("git", "show", f"{rev}:apps.json")
+    if r.returncode != 0:
+        return None
+    try:
+        return json.loads(r.stdout)
+    except ValueError:
+        return None
+
+
+def directly_changed_packages(cfg, files):
+    """Packages with a changed file of their own (not the ones that only depend on one)."""
+    return {n for n, p in cfg.get("packages", {}).items() if any(under(f, p["path"]) for f in files)}
 
 
 PLATFORM = {"packages": None}   # packages from scripts/apps/affected.py, when it gave them
 
 
-def platform_affected(base, head):
+def platform_affected(files):
     """Ask scripts/apps/affected.py. Returns a set of app keys, or None if unusable."""
     script = "scripts/apps/affected.py"
-    if not os.path.exists(script):
+    if files is None or not os.path.exists(script):
         return None
-    r = sh(sys.executable, script, base, head)
+    import tempfile
+    with tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False) as f:
+        f.write("\n".join(files) + "\n")
+    try:
+        r = sh(sys.executable, script, "--files-from", f.name)
+    finally:
+        os.unlink(f.name)
     if r.returncode != 0:
         print(f"{script} failed ({r.returncode}); using the fallback rules. {r.stderr.strip()[:300]}", file=sys.stderr)
         return None
@@ -167,6 +226,36 @@ def platform_affected(base, head):
         data = data.get("apps", [k for k, v in data.items() if v])
     if isinstance(data, list):
         return {x if isinstance(x, str) else x.get("app") or x.get("key") for x in data}
+    return None
+
+
+def find_release(head_sha):
+    """The release commit and tag that website.yml made for a push: a v* tag whose commit's
+    parent is the pushed commit. Returns (tag, sha) or (None, None)."""
+    r = sh("git", "tag", "--list", "v[0-9]*", "--sort=-version:refname")
+    for tag in r.stdout.split()[:40]:
+        c = sh("git", "rev-parse", tag + "^{commit}").stdout.strip()
+        p = sh("git", "rev-parse", c + "^").stdout.strip()
+        if c and p == head_sha:
+            return tag, c
+    return None, None
+
+
+def last_built(key, legacy=False):
+    """The commit an app was last built for release from: the newest build-info of the app on dev,
+    from ios.yml (dev pushes that uploaded) or ios-release.yml (scripts/release/find-build-info.sh).
+    None if there is none, or gh is not usable; then the app counts as changed."""
+    import tempfile
+    script = os.path.join(os.path.dirname(os.path.abspath(__file__)), "find-build-info.sh")
+    with tempfile.TemporaryDirectory() as d:
+        if sh(script, key, d, "any", "dev").returncode != 0:
+            return None
+        try:
+            commit = json.load(open(os.path.join(d, "build-info.json"))).get("commit", "")
+        except (OSError, ValueError):
+            return None
+    if commit and sh("git", "cat-file", "-e", commit + "^{commit}").returncode == 0:
+        return commit
     return None
 
 
@@ -223,7 +312,7 @@ def plan(cfg, env, files, platform_set, exists, variables):
         # TestFlight
         tf = app.get("testflight", False)
         if mode == "diff":
-            if ev == "push" and ref == "refs/heads/dev":
+            if ev == "workflow_run" or (ev == "push" and ref == "refs/heads/dev"):
                 if not tf:
                     row["why"].append("no upload: testflight is false in apps.json")
                 elif paused(key, variables):
@@ -246,7 +335,9 @@ def plan(cfg, env, files, platform_set, exists, variables):
     # Packages: test the ones the change touches (only those that exist and have tests).
     pk = cfg.get("packages", {})
     pkgs = []
-    chosen = set(pk) if mode != "diff" else affected_packages(cfg, files)
+    # A manual run on a branch tests the packages that branch changed (against dev); with no
+    # diff (a run on dev itself) it tests all of them. Tags always test all.
+    chosen = affected_packages(cfg, files) if (mode == "diff" or (mode == "manual" and files is not None)) else set(pk)
     if mode == "diff" and PLATFORM["packages"] is not None:
         chosen = set(PLATFORM["packages"]) & set(pk)
     for name in sorted(chosen):
@@ -254,8 +345,9 @@ def plan(cfg, env, files, platform_set, exists, variables):
     return rows, pkgs, notes
 
 
-def matrix_entry(key, app, variables):
+def matrix_entry(key, app, variables, base=""):
     return {
+        "base": base or "",   # the commit this app was last built from; release notes start there
         "app": key, "secret": key.upper(), "project": app["project"], "scheme": app["scheme"],
         "name": app["scheme"], "bundle": app["bundle"], "offset": offset_for(key, variables),
         # profile secrets: IOS_PROFILE_<KEY>_APP_BASE64 ...; the old IOS_PROFILE_APP_BASE64 names
@@ -290,7 +382,7 @@ def write_output(name, value):
 
 def main_plan():
     env = {k: os.environ.get(k, "") for k in
-           ("EVENT_NAME", "REF", "SHA", "BEFORE", "BASE_SHA", "INPUT_APP", "INPUT_UPLOAD", "INPUT_DRY_RUN")}
+           ("EVENT_NAME", "REF", "SHA", "BEFORE", "BASE_SHA", "INPUT_APP", "INPUT_UPLOAD", "INPUT_DRY_RUN", "RUN_HEAD_SHA")}
     try:
         variables = json.loads(os.environ.get("VARS_JSON") or "{}")
     except ValueError:
@@ -298,20 +390,84 @@ def main_plan():
     cfg, source = load_config()
     lines = [f"Config: {source}."]
     files, platform_set, how = None, None, "whole tree (no diff for this event)"
-    rng = diff_range(env)
-    if rng:
-        base, head = rng
-        files = files_between(base, head)
-        platform_set = platform_affected(base, head)
-        how = f"`{base[:7]}..{head[:7]}`, {len(files) if files is not None else '?'} changed files" + \
-              (" (scripts/apps/affected.py)" if platform_set is not None else "")
+    release_tag, release_sha, bases = "", "", {}
+    if env["EVENT_NAME"] == "workflow_run":
+        # website.yml finished for a push to dev. Build the release commit it made, and for each
+        # app compare with the commit that app was last built from, so a run that was skipped
+        # or replaced never loses an app's changes.
+        release_tag, release_sha = find_release(env["RUN_HEAD_SHA"])
+        if not release_sha:
+            lines.append(f"No release tag found for pushed commit `{env['RUN_HEAD_SHA'][:7]}`; nothing to build.")
+            cfg = dict(cfg, apps={})
+            how = "no release"
+        else:
+            selected, parts = set(), []
+            for key, app in cfg["apps"].items():
+                base = last_built(key, app["bundle"] == LEGACY_BUNDLE)
+                bases[key] = base
+                changed = files_between(base, release_sha) if base else None
+                aff = platform_affected(changed) if changed is not None else None
+                aff = aff if aff is not None else affected_by_files(cfg, changed)
+                if key in aff:
+                    selected.add(key)
+                parts.append(f"`{key}` since " + (f"`{base[:7]}` ({len(changed)} files)" if base else "never built"))
+            platform_set = selected
+            files = []
+            how = f"release `{release_tag}` (`{release_sha[:7]}`): " + "; ".join(parts)
+    else:
+        rng = diff_range(env)
+        if not rng and env["EVENT_NAME"] == "workflow_dispatch" and env["REF"] not in ("refs/heads/dev", "refs/heads/main"):
+            sh("git", "fetch", "--quiet", "origin", "dev")
+            mb = sh("git", "merge-base", "origin/dev", env["SHA"]).stdout.strip()
+            rng = (mb, env["SHA"]) if mb else None
+        if rng:
+            base, head = rng
+            files = files_between(base, head)
+            if files is not None and is_branch_push(env):
+                narrowed = narrow_config_change(files, config_at(base), config_at(head), cfg.get("all", []))
+                if narrowed != files:
+                    lines.append("Branch push: `apps.json` counts only for the apps and packages whose entries changed.")
+                files = narrowed
+            platform_set = platform_affected(files)
+            how = f"`{base[:7]}..{head[:7]}`, {len(files) if files is not None else '?'} changed files" + \
+                  (" (scripts/apps/affected.py)" if platform_set is not None else "")
+        if env["EVENT_NAME"] == "push" and env["REF"] == "refs/heads/dev":
+            # A dev push publishes to TestFlight from ios.yml (briefs/2026-11-10__ci-on-one-mac). An app
+            # that uploads also counts every change since the commit it was last released from, as the
+            # old release run did, so a run that waited and was replaced by a newer push never drops
+            # an app's changes. Its release notes start at that commit too.
+            selected = set(platform_set) if platform_set is not None else affected_by_files(cfg, files)
+            pk_since, parts = set(), []
+            for key, app in cfg["apps"].items():
+                if not app.get("testflight") or paused(key, variables):
+                    continue
+                base = last_built(key)
+                bases[key] = base
+                changed = files_between(base, env["SHA"]) if base else None
+                if key not in selected and key in affected_by_files(cfg, changed):
+                    selected.add(key)
+                    pk_since |= affected_packages(cfg, changed) & set(closure(cfg, app.get("packages", [])))
+                    parts.append(f"`{key}` added: changed since its last release `{base[:7] if base else 'never'}`")
+            if parts:
+                pk_now = PLATFORM["packages"] if PLATFORM["packages"] is not None else affected_packages(cfg, files)
+                PLATFORM["packages"] = sorted(set(pk_now) | pk_since)
+                platform_set = selected
+                how += "; " + "; ".join(parts)
     lines.append(f"Compared: {how}.")
 
     exists = os.path.exists
     rows, pkgs, notes = plan(cfg, env, files, platform_set, exists, variables)
+    # A branch push tests only the packages it changed itself; dev, pull requests, tags and manual runs
+    # still test every package that depends on a change. The apps that use them are still built.
+    if is_branch_push(env) and files is not None and not any(under(f, a) for f in files for a in cfg.get("all", [])):
+        direct = directly_changed_packages(cfg, files)
+        if {p["name"] for p in pkgs} - direct:
+            lines.append("Branch push: testing only the packages it changed itself (" +
+                         (", ".join(f"`{n}`" for n in sorted(direct)) or "none") + "); dev tests their dependents too.")
+        pkgs = [p for p in pkgs if p["name"] in direct]
     apps = cfg["apps"]
-    build = [matrix_entry(r["app"], apps[r["app"]], variables) for r in rows if r["build"]]
-    upload = [matrix_entry(r["app"], apps[r["app"]], variables) for r in rows if r["upload"]]
+    build = [matrix_entry(r["app"], apps[r["app"]], variables, bases.get(r["app"])) for r in rows if r["build"]]
+    upload = [matrix_entry(r["app"], apps[r["app"]], variables, bases.get(r["app"])) for r in rows if r["upload"]]
     screens, no_screens = [], []
     for e in build:
         se = screens_entry(e["app"], apps[e["app"]], e)
@@ -344,6 +500,8 @@ def main_plan():
             f.write(text)
     print(text)
 
+    write_output("ref", release_sha)          # commit to check out and build (empty: the default)
+    write_output("tag", release_tag)
     write_output("apps", json.dumps(build, separators=(",", ":")))
     write_output("has_apps", "true" if build else "false")
     write_output("upload", json.dumps(upload, separators=(",", ":")))
@@ -421,6 +579,30 @@ def self_test():
     entry = matrix_entry("promptugal", cfg["apps"]["promptugal"], {})
     check("legacy profile names go to the reader app", entry["legacy"], True)
     check("team is not legacy", matrix_entry("team", cfg["apps"]["team"], {})["legacy"], False)
+    check("docs and site are not app changes", relevant(["briefs/a.md", "website/x.py", "VERSION", "README.md", "PrompTugal/A.swift", "docs/x.md"]),
+          ["PrompTugal/A.swift", "docs/x.md"])
+    rows, _, _ = plan(cfg, {"EVENT_NAME": "workflow_run", "REF": "refs/heads/main"}, [], {"promptugal"}, exists, {"TESTFLIGHT_ON_PUSH_PROMPTUGAL": "false"})
+    check("release run: affected + paused -> builds, no upload", {r["app"]: (r["build"], r["upload"]) for r in rows},
+          {"team": (False, False), "promptugal": (True, False), "riskmandate": (False, False)})
+    rows, _, _ = plan(cfg, {"EVENT_NAME": "workflow_run", "REF": "refs/heads/main"}, [], {"team", "riskmandate"}, exists, {})
+    check("release run uploads like a dev push", {r["app"]: (r["build"], r["upload"]) for r in rows},
+          {"team": (True, True), "promptugal": (False, False), "riskmandate": (False, False)})
+    # Branch pushes: apps.json counts only for what changed in it.
+    head = json.loads(json.dumps(cfg))
+    head["packages"]["PTLocal"] = {"path": "Packages/PTLocal", "deps": ["PTCore"]}
+    head["apps"]["team"] = dict(head["apps"]["team"], packages=["PTLanes", "PTAgenda", "PTLocal"])
+    narrowed = narrow_config_change(["apps.json", "Packages/PTLocal/Sources/A.swift"], cfg, head, cfg.get("all", []))
+    check("branch push: apps.json narrows to the changed entries", narrowed,
+          ["Apps/Team/apps.json", "Packages/PTLocal/Package.swift", "Packages/PTLocal/Sources/A.swift"])
+    check("branch push: narrowed apps.json builds only the app whose entry changed",
+          sorted(affected_by_files(head, [f for f in narrowed])), ["team"])
+    changed_all = dict(head, all=list(cfg.get("all", [])) + ["Tools/"])
+    check("a change to the all list still means everything", narrow_config_change(["apps.json"], cfg, changed_all, []), ["apps.json"])
+    check("no base config: unchanged", narrow_config_change(["apps.json"], None, head, []), ["apps.json"])
+    check("branch push detection", [is_branch_push({"EVENT_NAME": "push", "REF": r}) for r in
+                                    ("refs/heads/night/x", "refs/heads/dev", "refs/heads/main", "refs/tags/v1")] +
+          [is_branch_push({"EVENT_NAME": "pull_request", "REF": "refs/heads/night/x"})], [True, False, False, False, False])
+    check("directly changed packages only", sorted(directly_changed_packages(cfg, ["Packages/PTCore/Sources/X.swift"])), ["PTCore"])
     print("self-test:", "ok" if ok else "FAILED")
     return 0 if ok else 1
 
