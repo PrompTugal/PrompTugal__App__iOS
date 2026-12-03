@@ -22,7 +22,7 @@ struct TeamApp: App {
 
     var body: some Scene {
         WindowGroup {
-            // The shell (design) is the root; the team's stores and the native top-up come from .teamFeatures().
+            // The shell (design) is the root; the team's stores come from .teamFeatures().
             AppShell()
                 .environment(store)
                 .environment(\.newsSource, store)

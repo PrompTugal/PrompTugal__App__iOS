@@ -122,7 +122,7 @@ final class TeamFeatures {
 }
 
 extension View {
-    /// Puts the team session's stores in the environment and presents the native top-up when a page asks for it.
+    /// Puts the team session's stores in the environment and presents the reminders alert when a page asks for it.
     func teamFeatures(_ features: TeamFeatures = .shared) -> some View {
         modifier(TeamFeaturesModifier(features: features))
     }
@@ -134,7 +134,7 @@ private struct TeamFeaturesModifier: ViewModifier {
     @Environment(\.scenePhase) private var scenePhase
 
     /// Applied more than once (the app root and the shell both do), only the outermost copy injects and presents,
-    /// so there is one top-up sheet.
+    /// so there is one reminders alert.
     @ViewBuilder func body(content: Content) -> some View {
         if alreadyApplied {
             content
