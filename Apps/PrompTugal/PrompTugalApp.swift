@@ -37,10 +37,6 @@ struct PrompTugalApp: App {
         PublicLive.start()
         // The notice from promptugal.news (its last copy): days called off leave the agenda before the first screen.
         AppNoticeStore.start()
-        // Reading credit (PTLocal/Credit): the site's prices and starting balance, App Store top-ups finished elsewhere.
-        LocalCredit.start()
-        // The places reader (PTPlaces) charges through that same ledger (Shell/PlacesWiring.swift).
-        PlacesWiring.start()
         // Opt-in local alerts (followed towns' new stories, IPMA warnings): one background task, registered at launch.
         AlertsCenter.registerBackgroundTask()
     }

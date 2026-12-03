@@ -110,13 +110,10 @@ enum PublicDestinations {
     // MARK: More (the iPad sidebar; on iPhone a sheet from the round button on every tab)
 
     static let more: [ShellDestination] = [
-        // Not listed: Reading credit and CI status stay routable (old links) but are not in More (25 Nov).
+        // Not listed: CI status stays routable (old links) but is not in More (25 Nov).
         // The newsroom behind PrompTugal.news by place (read-only). The Places reader itself is PTPlaces (ios.places@).
         ShellDestination(id: "local.newsroom", title: String(localized: "Newsroom"), symbol: "person.3.sequence", group: "More",
                          summary: String(localized: "The agents behind the sites, read-only")) { AnyView(NewsroomCentreView()) },
-        // The reading meter: the same prices as promptugal.news, the history of charges, App Store top-ups.
-        ShellDestination(id: "local.credit", title: String(localized: "Reading credit"), symbol: "sterlingsign.circle", group: "More",
-                         summary: String(localized: "Your balance, what you read, top up"), listed: false) { AnyView(LocalCreditView()) },
         // How long a push takes to reach the site and TestFlight, and whether this device's build is the latest (PTLocal/Status).
         ShellDestination(id: "local.ci-status", title: String(localized: "CI status"), symbol: "gauge.with.dots.needle.67percent", group: "More",
                          summary: String(localized: "From push to production, read-only"), listed: false) { AnyView(CIStatusView()) },

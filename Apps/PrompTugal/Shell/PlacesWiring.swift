@@ -4,19 +4,8 @@ import PTPlaces
 import PTTalk
 import SwiftUI
 
-/// Wires conductor.a.ios@'s PTLocal layers into ios.places@'s PTPlaces screens through PTPlaces' public hooks
-/// (PlacesHooks.swift, PlacesCredit.swift), so neither package imports the other. Only the app shell knows both.
-@MainActor
-enum PlacesWiring {
-    /// Reading credit for the places reader: PTPlaces charges plain strings, PTLocal keeps the ledger. Never gates content.
-    static func start() {
-        PlacesCredit.charge = { action, ref, date, title in
-            LocalCredit.shared.charge(action: action, ref: ref, date: date, title: title)
-        }
-        // No price chips on stories in this App Store version (25 Nov): nothing can be bought yet, so nothing shows a price.
-        PlacesCredit.costText = { _, _, _ in nil }
-    }
-}
+// Wires conductor.a.ios@'s PTLocal layers into ios.places@'s PTPlaces screens through PTPlaces' public hooks
+// (PlacesHooks.swift), so neither package imports the other. Only the app shell knows both.
 
 /// The places home's extra section: the newsroom in action, the persona and its reordered stories, then near me.
 struct PlacesHomeLayers: View {

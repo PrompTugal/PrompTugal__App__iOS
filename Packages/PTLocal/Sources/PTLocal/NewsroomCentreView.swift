@@ -125,7 +125,6 @@ public struct NewsroomCentreView: View {
         .searchable(text: $query, prompt: LocalText.string("Find an agent"))
         .task { if !store.dashboardProvenance.isLive { await store.refreshDashboard() } }
         .refreshable { await store.refreshAll() }
-        .toolbar { ToolbarItem(placement: .topBarTrailing) { CreditChip() } }
     }
 
     private func tiles(_ dashboard: NewsroomDashboard) -> some View {

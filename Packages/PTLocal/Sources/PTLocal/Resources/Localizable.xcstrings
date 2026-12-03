@@ -222,16 +222,6 @@
         }
       }
     },
-    "%@ of reading credit": {
-      "localizations": {
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ de crédito de leitura"
-          }
-        }
-      }
-    },
     "%@ on this device": {
       "localizations": {
         "pt-PT": {
@@ -248,16 +238,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ organizações"
-          }
-        }
-      }
-    },
-    "%@ paid reads": {
-      "localizations": {
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ leituras pagas"
           }
         }
       }
@@ -432,16 +412,6 @@
         }
       }
     },
-    "%@, %@ not charged": {
-      "localizations": {
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@, %@ não cobradas"
-          }
-        }
-      }
-    },
     "%@, %@ stories": {
       "localizations": {
         "pt-PT": {
@@ -562,16 +532,6 @@
         }
       }
     },
-    "1 paid read": {
-      "localizations": {
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "1 leitura paga"
-          }
-        }
-      }
-    },
     ": %@ new done": {
       "localizations": {
         "pt-PT": {
@@ -642,16 +602,6 @@
         }
       }
     },
-    "A question to a town's agent": {
-      "localizations": {
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Uma pergunta ao agente de uma localidade"
-          }
-        }
-      }
-    },
     "A startup in %@": {
       "localizations": {
         "pt-PT": {
@@ -668,56 +618,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Uma notícia"
-          }
-        }
-      }
-    },
-    "A story, a few days old": {
-      "localizations": {
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Uma notícia, com alguns dias"
-          }
-        }
-      }
-    },
-    "A story, older than a month": {
-      "localizations": {
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Uma notícia, com mais de um mês"
-          }
-        }
-      }
-    },
-    "A story, the day it was published": {
-      "localizations": {
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Uma notícia, no dia em que foi publicada"
-          }
-        }
-      }
-    },
-    "A story, two weeks old": {
-      "localizations": {
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Uma notícia, com duas semanas"
-          }
-        }
-      }
-    },
-    "A top-up adds to the balance on this device. Nothing renews.": {
-      "localizations": {
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Um carregamento soma-se ao saldo neste dispositivo. Nada se renova."
           }
         }
       }
@@ -768,16 +668,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Caminho até à IA: %@"
-          }
-        }
-      }
-    },
-    "AI summary: %@": {
-      "localizations": {
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Resumo de IA: %@"
           }
         }
       }
@@ -902,26 +792,6 @@
         }
       }
     },
-    "Already paid for": {
-      "localizations": {
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Já pago"
-          }
-        }
-      }
-    },
-    "An AI summary": {
-      "localizations": {
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Um resumo de IA"
-          }
-        }
-      }
-    },
     "An investor": {
       "localizations": {
         "pt-PT": {
@@ -938,16 +808,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "E mais %@ no PrompTugal."
-          }
-        }
-      }
-    },
-    "Another reason": {
-      "localizations": {
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Outro motivo"
           }
         }
       }
@@ -1152,26 +1012,6 @@
         }
       }
     },
-    "Below zero. Nothing is blocked. Opens your credit.": {
-      "localizations": {
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Abaixo de zero. Nada fica bloqueado. Abre o seu crédito."
-          }
-        }
-      }
-    },
-    "Below zero: nothing is blocked.": {
-      "localizations": {
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Abaixo de zero: nada fica bloqueado."
-          }
-        }
-      }
-    },
     "Brief me again": {
       "localizations": {
         "pt-PT": {
@@ -1188,26 +1028,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Fazer um resumo neste dispositivo"
-          }
-        }
-      }
-    },
-    "Browsing": {
-      "localizations": {
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Navegação"
-          }
-        }
-      }
-    },
-    "Browsing places, lists and the newsroom": {
-      "localizations": {
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Navegar por locais, listas e pela redação"
           }
         }
       }
@@ -1322,26 +1142,6 @@
         }
       }
     },
-    "Contribution: %@": {
-      "localizations": {
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Contribuição: %@"
-          }
-        }
-      }
-    },
-    "Costs %@": {
-      "localizations": {
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Custa %@"
-          }
-        }
-      }
-    },
     "Could not find your location: %@. Pick your town instead.": {
       "localizations": {
         "pt-PT": {
@@ -1392,16 +1192,6 @@
         }
       }
     },
-    "Debug build: purchases go to the StoreKit test file or the App Store sandbox. No money is taken.": {
-      "localizations": {
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Compilação de depuração: as compras vão para o ficheiro de teste StoreKit ou para o ambiente de testes da App Store. Não é cobrado dinheiro."
-          }
-        }
-      }
-    },
     "Delete": {
       "localizations": {
         "pt-PT": {
@@ -1448,26 +1238,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Programador"
-          }
-        }
-      }
-    },
-    "Don't charge me": {
-      "localizations": {
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Não me cobrem"
-          }
-        }
-      }
-    },
-    "Don't charge me for this": {
-      "localizations": {
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Não me cobrem isto"
           }
         }
       }
@@ -1568,16 +1338,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cada nó, pulso e linha vem de promptugal.news/api/v1/newsroom/dashboard.json e dos ficheiros dos locais; o fluxo e as execuções de /api/v1/newsroom/status.json. As passagens de trabalho são as contagens de 24 horas do painel, desenhadas como um fluxo, não uma partícula por passagem. As horas que um agente escreveu à frente do relógio aparecem como agora."
-          }
-        }
-      }
-    },
-    "Every story, town and AI answer in the app costs what the same kind of page costs on promptugal.news. You start with %@, as on the site. The history is kept on this device only.": {
-      "localizations": {
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cada notícia, localidade e resposta de IA na app custa o mesmo que esse tipo de página custa em promptugal.news. Começa com %@, como no site. O histórico fica guardado só neste dispositivo."
           }
         }
       }
@@ -1722,16 +1482,6 @@
         }
       }
     },
-    "From promptugal.news's meter (%@, %@): price by kind of page and how fresh it is, never less than %@. Reading the same thing again in one session is not charged twice. Swipe a charge to say why you won't pay for it.": {
-      "localizations": {
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Do contador de promptugal.news (%@, %@): preço por tipo de página e pela sua atualidade, nunca menos de %@. Ler a mesma coisa outra vez na mesma sessão não é cobrado duas vezes. Deslize uma cobrança para dizer porque não a quer pagar."
-          }
-        }
-      }
-    },
     "From push to production": {
       "localizations": {
         "pt-PT": {
@@ -1832,16 +1582,6 @@
         }
       }
     },
-    "History": {
-      "localizations": {
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Histórico"
-          }
-        }
-      }
-    },
     "Hour of the replay": {
       "localizations": {
         "pt-PT": {
@@ -1862,32 +1602,12 @@
         }
       }
     },
-    "How the site prices a page": {
-      "localizations": {
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Como o site define o preço de uma página"
-          }
-        }
-      }
-    },
     "I am from… / I invest in… / I care about…": {
       "localizations": {
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
             "value": "Sou de… / Invisto em… / Interessa-me…"
-          }
-        }
-      }
-    },
-    "I opened it by mistake": {
-      "localizations": {
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Abri por engano"
           }
         }
       }
@@ -1998,26 +1718,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Compilação instalada"
-          }
-        }
-      }
-    },
-    "It was a test": {
-      "localizations": {
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Foi um teste"
-          }
-        }
-      }
-    },
-    "It was not useful": {
-      "localizations": {
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Não foi útil"
           }
         }
       }
@@ -2622,16 +2322,6 @@
         }
       }
     },
-    "Not charged: %@": {
-      "localizations": {
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Não cobrado: %@"
-          }
-        }
-      }
-    },
     "Not checked yet": {
       "localizations": {
         "pt-PT": {
@@ -2708,16 +2398,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ainda nada deste tipo."
-          }
-        }
-      }
-    },
-    "Nothing yet. Stories you pay to read show here, by the outlet that published them.": {
-      "localizations": {
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ainda nada. As notícias que paga para ler aparecem aqui, pelo meio que as publicou."
           }
         }
       }
@@ -2932,16 +2612,6 @@
         }
       }
     },
-    "Opens your credit and its history.": {
-      "localizations": {
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Abre o seu crédito e o histórico."
-          }
-        }
-      }
-    },
     "Or pick one": {
       "localizations": {
         "pt-PT": {
@@ -3078,26 +2748,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Locais"
-          }
-        }
-      }
-    },
-    "Planned, not yet paid": {
-      "localizations": {
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Planeado, ainda não pago"
-          }
-        }
-      }
-    },
-    "Planned, not yet paid: no money has been sent to outlets": {
-      "localizations": {
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Planeado, ainda não pago: não foi enviado dinheiro aos meios"
           }
         }
       }
@@ -3272,26 +2922,6 @@
         }
       }
     },
-    "Purchases are charged by the App Store, unless this is a TestFlight build (sandbox, no money).": {
-      "localizations": {
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "As compras são cobradas pela App Store, exceto numa compilação do TestFlight (ambiente de testes, sem dinheiro)."
-          }
-        }
-      }
-    },
-    "Purchases are real and charged by the App Store.": {
-      "localizations": {
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "As compras são reais e cobradas pela App Store."
-          }
-        }
-      }
-    },
     "Push to %@: %@": {
       "localizations": {
         "pt-PT": {
@@ -3338,16 +2968,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Do push ao site em direto"
-          }
-        }
-      }
-    },
-    "Question to %@": {
-      "localizations": {
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pergunta a %@"
           }
         }
       }
@@ -3448,26 +3068,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "A ler as estações do IPMA…"
-          }
-        }
-      }
-    },
-    "Reading credit": {
-      "localizations": {
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Crédito de leitura"
-          }
-        }
-      }
-    },
-    "Reading credit: %@": {
-      "localizations": {
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Crédito de leitura: %@"
           }
         }
       }
@@ -3792,16 +3392,6 @@
         }
       }
     },
-    "Starting credit (as on promptugal.news)": {
-      "localizations": {
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Crédito inicial (como em promptugal.news)"
-          }
-        }
-      }
-    },
     "Startup founder": {
       "localizations": {
         "pt-PT": {
@@ -3962,56 +3552,6 @@
         }
       }
     },
-    "Test purchase: %@ added, no money taken.": {
-      "localizations": {
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Compra de teste: %@ adicionado, sem dinheiro cobrado."
-          }
-        }
-      }
-    },
-    "Test purchase: no money taken": {
-      "localizations": {
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Compra de teste: sem dinheiro cobrado"
-          }
-        }
-      }
-    },
-    "Test purchases: this build buys from Xcode's StoreKit test file. No money is taken.": {
-      "localizations": {
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Compras de teste: esta compilação compra a partir do ficheiro de teste StoreKit do Xcode. Não é cobrado dinheiro."
-          }
-        }
-      }
-    },
-    "Test purchases: this build buys in the App Store sandbox (TestFlight). No money is taken.": {
-      "localizations": {
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Compras de teste: esta compilação compra no ambiente de testes da App Store (TestFlight). Não é cobrado dinheiro."
-          }
-        }
-      }
-    },
-    "Thank you: %@ added.": {
-      "localizations": {
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Obrigado: %@ adicionado."
-          }
-        }
-      }
-    },
     "The %@ public sites behind this app, each with its own read time.": {
       "localizations": {
         "pt-PT": {
@@ -4112,26 +3652,6 @@
         }
       }
     },
-    "The App Store could not be reached.": {
-      "localizations": {
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Não foi possível contactar a App Store."
-          }
-        }
-      }
-    },
-    "The App Store could not verify this purchase, so no credit was added.": {
-      "localizations": {
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A App Store não conseguiu verificar esta compra, por isso não foi adicionado crédito."
-          }
-        }
-      }
-    },
     "The PrompTugal.news sites could not be reached.": {
       "localizations": {
         "pt-PT": {
@@ -4218,26 +3738,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "A câmara em PrompTugal.news Civic"
-          }
-        }
-      }
-    },
-    "The credit history could not be saved on this device: %@": {
-      "localizations": {
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Não foi possível guardar o histórico de crédito neste dispositivo: %@"
-          }
-        }
-      }
-    },
-    "The credit history on this device could not be read. It was kept as %@ and a new one started.": {
-      "localizations": {
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Não foi possível ler o histórico de crédito neste dispositivo. Foi guardado como %@ e começou um novo."
           }
         }
       }
@@ -4388,16 +3888,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Os sites públicos por trás desta app: o que cada um cobre, quanto contém e quando leu os seus dados pela última vez. Em direto quer dizer lido nas últimas 3 horas."
-          }
-        }
-      }
-    },
-    "The purchase did not complete.": {
-      "localizations": {
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A compra não foi concluída."
           }
         }
       }
@@ -4582,36 +4072,6 @@
         }
       }
     },
-    "Top up": {
-      "localizations": {
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Carregar"
-          }
-        }
-      }
-    },
-    "Top-up (test purchase, no money taken)": {
-      "localizations": {
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Carregamento (compra de teste, sem dinheiro cobrado)"
-          }
-        }
-      }
-    },
-    "Top-ups are not available from the App Store yet.": {
-      "localizations": {
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Os carregamentos ainda não estão disponíveis na App Store."
-          }
-        }
-      }
-    },
     "Tourism and hotels": {
       "localizations": {
         "pt-PT": {
@@ -4762,16 +4222,6 @@
         }
       }
     },
-    "Waiting for approval.": {
-      "localizations": {
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "À espera de aprovação."
-          }
-        }
-      }
-    },
     "Waiting on a person": {
       "localizations": {
         "pt-PT": {
@@ -4852,26 +4302,6 @@
         }
       }
     },
-    "What things cost": {
-      "localizations": {
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Quanto custam as coisas"
-          }
-        }
-      }
-    },
-    "What your reading of each outlet's stories was worth on this device. Sharing reading revenue with the local media whose stories you read is planned, not yet in place: no money has been sent to any outlet.": {
-      "localizations": {
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Quanto valeu, neste dispositivo, a sua leitura das notícias de cada meio. Partilhar as receitas de leitura com os meios locais que lê está planeado, mas ainda não existe: não foi enviado dinheiro a nenhum meio."
-          }
-        }
-      }
-    },
     "Where the agent reads": {
       "localizations": {
         "pt-PT": {
@@ -4888,16 +4318,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Onde trabalharam"
-          }
-        }
-      }
-    },
-    "Where your credit goes": {
-      "localizations": {
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Para onde vai o seu crédito"
           }
         }
       }
@@ -5018,16 +4438,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ainda não segue nenhuma localidade. Siga uma na sua página e os alertas passam a cobri-la."
-          }
-        }
-      }
-    },
-    "Your credit could not be saved on this device. It will be added the next time the app opens.": {
-      "localizations": {
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Não foi possível guardar o seu crédito neste dispositivo. Será adicionado da próxima vez que abrir a app."
           }
         }
       }

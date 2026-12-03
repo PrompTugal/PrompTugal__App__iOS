@@ -3605,23 +3605,6 @@
         }
       }
     },
-    "Reading credit": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Reading credit"
-          }
-        },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Crédito de leitura"
-          }
-        }
-      }
-    },
     "Stories, companies, places and the library": {
       "extractionState": "manual",
       "localizations": {
@@ -3703,23 +3686,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "As principais notícias de cada localidade, do Algarve e de Portugal"
-          }
-        }
-      }
-    },
-    "Your balance, what you read, top up": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Your balance, what you read, top up"
-          }
-        },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "O seu saldo, o que leu, carregar"
           }
         }
       }

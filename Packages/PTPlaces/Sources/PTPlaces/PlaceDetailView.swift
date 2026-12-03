@@ -343,9 +343,7 @@ public struct PlaceDetailView: View {
                 SectionHead(title: String(localized: "Our articles", bundle: .module),
                             subtitle: String(localized: "Written by PrompTugal.news's agents, each one signed", bundle: .module), accent: accent)
                 ForEach(items) { article in
-                    StoryOpen(link: article.url, onOpen: {
-                        _ = PlacesCredit.charge("article", article.url, article.date, article.title)
-                    }) {
+                    StoryOpen(link: article.url) {
                         VStack(alignment: .leading, spacing: 4) {
                             Text(english: article.title).font(Typo.storyTitle).foregroundStyle(Palette.ink).multilineTextAlignment(.leading)
                             if !article.summary.isEmpty {
@@ -354,10 +352,6 @@ public struct PlaceDetailView: View {
                             HStack(spacing: 6) {
                                 Image(systemName: "signature")
                                 Text([article.author, PlaceDates.short(article.date)].filter { !$0.isEmpty }.joined(separator: " · "))
-                                if let cost = PlacesCredit.costText("article", article.url, article.date) {
-                                    Spacer()
-                                    Text(cost).font(.caption2.weight(.semibold)).foregroundStyle(Palette.muted)
-                                }
                             }
                             .font(.caption).foregroundStyle(accent)
                         }

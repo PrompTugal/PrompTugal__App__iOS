@@ -39,7 +39,7 @@ struct PublicAppTests {
         #expect(more.title == "More")
         #expect(more.phoneTab == nil)
         #expect(!PublicDestinations.listed("More", debug: false).map(\.id).contains("map"))
-        #expect(!PublicDestinations.listed("More", debug: false).map(\.id).contains("local.credit"))
+        #expect(PublicDestinations.destination("local.credit") == nil)
         #expect(!PublicDestinations.listed("More", debug: false).map(\.id).contains("local.ci-status"))
     }
 
