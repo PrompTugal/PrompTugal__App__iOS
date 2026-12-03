@@ -35,7 +35,7 @@ Resource files are copied flat into the app bundle, so two files with the same n
 
 **Capabilities.** `Apps/Team/Config/Team.entitlements` asks for time-sensitive notifications and the associated domain `webcredentials:promptugal.news` (for passkey vault unlock, behind `VaultConfig.passkeyPRFEnabled`). `applinks:` is left out until promptugal.news serves `/.well-known/apple-app-site-association`; links into the Team app use the `ptteam://` scheme (the public app uses `promptugal://`); the Team app has no App Group, because it has no widgets. In-App Purchase is enabled on the App ID and needs no entitlement key. A free personal team cannot sign these, so set `PT_ENTITLEMENTS = Config/Team-Basic.entitlements` in `Config/Local.xcconfig` to build without them.
 
-**StoreKit testing.** The scheme’s Run action uses `Apps/Team/Sources/Store/PrompTugal.storekit`, with two consumables: `news.promptugal.reader.credit.5` and `news.promptugal.reader.credit.20`. Purchases in the simulator or a debug build go to this local file, not to the App Store.
+**No purchases.** No app in this repository sells anything or keeps a prepaid balance. The reading credit, its top-ups and the StoreKit configuration were removed on 3 December 2026 after App Review guideline 2.5.19.
 
 **Tests.** In Xcode, **Product → Test** (⌘U). From the command line:
 

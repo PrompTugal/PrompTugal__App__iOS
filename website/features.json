@@ -143,20 +143,6 @@
       ]
     },
     {
-      "id": "topup",
-      "platform": "teams",
-      "name": "Reading meter top-up in the app",
-      "kind": "native",
-      "what": "The website's reading meter, topped up with an Apple in-app purchase instead of a card link. Hidden in release builds until it does something in the app; available in builds from Xcode for testing.",
-      "evidence": [
-        "**/ReadingCredit.swift",
-        "screen:team.store"
-      ],
-      "hidden_in_release": [
-        "text:**/ReadingCredit.swift::static let isAvailable = false"
-      ]
-    },
-    {
       "id": "team-dashboards",
       "platform": "teams",
       "name": "What the team is doing",
